@@ -15,7 +15,7 @@ const DAY_URL: Record<string, string> = {
   sunday: 'https://schema.org/Sunday',
 };
 
-/** Dati strutturati per sede: peluquería per donne e uomini, con barbería. Nessun aggregateRating: il voto si mostra solo come testo. */
+/** Dati strutturati per sede: peluquería per donne e uomini, con barbería ed estetica. Nessun aggregateRating: il voto si mostra solo come testo. */
 export function BarberShopJsonLd({ location, url, locale }: { location: Location; url: string; locale: Locale }) {
   const openingHoursSpecification = location.hours.flatMap((d) =>
     'ranges' in d && !d.closed
@@ -46,8 +46,9 @@ export function BarberShopJsonLd({ location, url, locale }: { location: Location
 
   const data = {
     '@context': 'https://schema.org',
-    // HairSalon è il tipo schema.org giusto (BarberShop non esiste). Stesso @id in home e in /ubicaciones: è un'attività sola.
-    '@type': 'HairSalon',
+    // HairSalon (BarberShop non esiste in schema.org) più BeautySalon, da quando c'è l'estetica (novembre 2026).
+    // Stesso @id in home e in /ubicaciones: è un'attività sola.
+    '@type': ['HairSalon', 'BeautySalon'],
     '@id': `${site.url}/#salon`,
     name: DATI.nombreGoogle,
     alternateName: DATI.nombre,

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Kriado Studio: hairdresser and barber in Cala Ratjada, Mallorca",
-    "homeDescription": "Hairdresser and barber for women and men in Cala Ratjada, Mallorca. Cuts, colour, highlights and beards. Book online or on WhatsApp."
+    "homeTitle": "Kriado Studio: hair, barber and beauty salon in Cala Ratjada",
+    "homeDescription": "Hair, barber and beauty salon for women and men in Cala Ratjada, Mallorca. Cuts, colour, beards, facials, manicures and massages. Book online or on WhatsApp."
   },
   "nav": {
     "home": "Home",
@@ -43,11 +43,11 @@
   "home": {
     "hero": {
       "title": "Where style begins.",
-      "lede": "Hairdresser and barber for women and men on Carrer Leonor Servera 7, Cala Ratjada. By appointment.",
+      "lede": "Hair, barber and beauty salon for women and men on Carrer Leonor Servera 7, Cala Ratjada. By appointment.",
       "rating": "<num>{rating}</num> out of 5 on Google, from {count} reviews"
     },
     "intro": {
-      "text": "Kriado Studio is a hairdresser and barber for women and men in Cala Ratjada. Cuts, colour, highlights, styling and beards, by appointment: online on Yeasy or on WhatsApp.",
+      "text": "Kriado Studio is a beauty salon for women and men in Cala Ratjada, offering hairdressing, barbering and beauty treatments. Cuts, colour, highlights, styling, beards, facials, manicures and massages, by appointment: online on Yeasy or on WhatsApp.",
       "pending": "[DA_CLIENTE: details about Carlos and years in business]",
       "statement": "First we listen. Then we cut.",
       "facts": {
@@ -126,8 +126,8 @@
     },
     "carlos": {
       "title": "This is Kriado",
-      "p1": "Kriado Studio was born in 2026 in Mallorca as a brand of its own: hairdresser and barber for women and men, built on technical excellence, elegance and a contemporary take on personal care.",
-      "p2": "Behind the brand is Carlos Kriado, in barbering since 2020 and a professional since 2022. Today Kriado is a team: Pau, a stylist, works in the salon too, and with Kriado Private the Kriado experience reaches villas and hotels across the island, with complete discretion.",
+      "p1": "Kriado Studio was born in 2026 in Mallorca as a brand of its own: hairdressing, barbering and beauty for women and men, built on technical excellence, elegance and a contemporary take on personal care.",
+      "p2": "Behind the brand is Carlos Kriado, in barbering since 2020 and a professional since 2022. Today Kriado is a team: in the salon he works with Arturo González, barber and stylist; Mayte Almada, beautician; and Pau, stylist. With Kriado Private, the Kriado experience reaches villas and hotels across the island, with complete discretion.",
       "photoAlt": "The wash area at Kriado Studio, with the Kérastase sign on the wall and products on the shelves",
       "pending": "[DA_CLIENTE: photo of Carlos at work]",
       "more": "More about Kriado",
@@ -137,6 +137,7 @@
     "ribbon": [
       "Hairdresser",
       "Barber",
+      "Beauty",
       "Cala Ratjada",
       "By appointment"
     ],
@@ -188,16 +189,16 @@
     "sections": "Pages",
     "legalTitle": "Legal",
     "hoursShort": "{days}, {time}",
-    "descriptor": "Hairdresser and barber in Cala Ratjada, Mallorca",
+    "descriptor": "Hair, barber and beauty salon in Cala Ratjada, Mallorca",
     "dayRange": "{from} to {to}",
     "yeasy": "Book online (barbering)",
     "google": "Reviews on Google"
   },
   "locations": {
-    "metaTitle": "Kriado Studio {city}: hairdresser and barber on {street}",
-    "metaDescription": "Step inside Kriado Studio, hairdresser and barber in Cala Ratjada: the shopfront, the hallway and the salon. Plus the address, opening hours, phone and WhatsApp.",
+    "metaTitle": "Kriado Studio {city}: hair, barber and beauty salon on {street}",
+    "metaDescription": "Step inside Kriado Studio, hair, barber and beauty salon in Cala Ratjada: the shopfront, the hallway and the salon. Plus the address, opening hours, phone and WhatsApp.",
     "indexTitle": "Locations",
-    "indexMetaDescription": "Kriado Studio, hairdresser and barber in Mallorca: address, opening hours and directions for each salon.",
+    "indexMetaDescription": "Kriado Studio, hair, barber and beauty salon in Mallorca: address, opening hours and directions for each salon.",
     "lede": "{street}, {postalCode} {city}. By appointment.",
     "infoTitle": "Address and opening hours",
     "localTitle": "The studio",
@@ -223,15 +224,15 @@
     "empty": "No photos in this category yet. See them all or have a look at our Instagram.",
     "placeholder": "Photo of a finished cut",
     "metaTitle": "Salon gallery in Cala Ratjada",
-    "metaDescriptionStudio": "Inside Kriado Studio in Cala Ratjada: lit mirrors, waiting area and Kérastase products. Hairdresser and barber on Carrer Leonor Servera 7.",
+    "metaDescriptionStudio": "Inside Kriado Studio in Cala Ratjada: lit mirrors, waiting area and Kérastase products. Hair, barber and beauty salon on Carrer Leonor Servera 7.",
     "introStudio": "Inside the salon on Carrer Leonor Servera 7. For cuts and colour, see our Instagram.",
     "introWork": "The world of Kriado Studio: styling, colour and hair care, with the house signature."
   },
   "about": {
     "title": "About us",
-    "metaDescription": "Kriado Studio, hairdresser and barber in Cala Ratjada, founded in 2026 by Carlos Kriado. How we work, the team, Kriado Private and the products we use.",
+    "metaDescription": "Kriado Studio, hair, barber and beauty salon in Cala Ratjada, founded in 2026 by Carlos Kriado. How we work, the team, Kriado Private and the products we use.",
     "photoAlt": "Carlos Kriado at work in Kriado Studio",
-    "lead": "Kriado Studio is a hairdresser and barber in Cala Ratjada, founded in 2026 by Carlos Kriado. Women and men of all ages come here.",
+    "lead": "Kriado Studio is a hair, barber and beauty salon in Cala Ratjada, founded in 2026 by Carlos Kriado. Women and men of all ages come here.",
     "story": "[DA_CLIENTE: Carlos's story, 150–200 words: how he started, how long he has been cutting hair, why Cala Ratjada]",
     "teamTitle": "The team",
     "teamLead": "Four people, the same care for detail.",
@@ -240,10 +241,10 @@
     "how2": "Every service has its own time, from 15 minutes to an hour and a half: you can see it on the menu before you book.",
     "how3": "We work with {brands}.",
     "salonAlt": "The Kriado Studio salon, with styling chairs and lit mirrors",
-    "metaTitle": "About us: hairdresser and barber in Cala Ratjada",
-    "story1": "The barbershop has its own menu, from Kriado Essential to Kriado Experience: cut, beard, brows, wash and massage, plus bleaching to white and touches of colour. The hairdressing side covers women's cuts, colour and highlights, perms, styling and updos, and care treatments.",
+    "metaTitle": "About us: hair, barber and beauty salon in Cala Ratjada",
+    "story1": "The barbershop has its own menu, from Kriado Essential to Kriado Experience: cut, beard, brows, wash and massage, plus bleaching to white and touches of colour. The hairdressing side covers women's cuts, colour and highlights, perms, styling and updos, and care treatments. Beauty treatments are with Mayte: facials, hair removal, manicure and pedicure, massages and rituals.",
     "story2": "Carlos started out in barbering in 2020, building his technique and his passion for men's grooming, and in 2022 he made the move into professional work. In 2026 he founded Kriado Studio in Mallorca, turning that journey into a project of his own, built on technical excellence, elegance and a contemporary take on personal care.",
-    "statement1": "Two crafts, one room.",
+    "statement1": "Three crafts, one room.",
     "statement2": "Carlos Kriado, founder.",
     "how4": "We advise you before we start: every cut, colour or new look is tailored to your hair and your style.",
     "timelineTitle": "From 2020 to Kriado Studio",
@@ -304,7 +305,7 @@
   },
   "contact": {
     "title": "Contact",
-    "metaDescription": "Message, call or book at Kriado Studio, hairdresser and barber on Carrer Leonor Servera 7, Cala Ratjada. Phone and WhatsApp +34 616 08 51 94.",
+    "metaDescription": "Message, call or book at Kriado Studio, hair, barber and beauty salon on Carrer Leonor Servera 7, Cala Ratjada. Phone and WhatsApp +34 616 08 51 94.",
     "email": "Email",
     "formTitle": "Message us on WhatsApp",
     "name": "Name",

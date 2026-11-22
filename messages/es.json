@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Kriado Studio: peluquería y barbería en Cala Ratjada, Mallorca",
-    "homeDescription": "Peluquería y barbería para mujeres y hombres en Cala Ratjada, Mallorca. Corte, color, mechas y barba. Reserva online o por WhatsApp."
+    "homeTitle": "Kriado Studio: peluquería, barbería y estética en Cala Ratjada",
+    "homeDescription": "Peluquería, barbería y estética para mujeres y hombres en Cala Ratjada, Mallorca. Corte, color, barba, faciales, manicura y masajes. Reserva online o por WhatsApp."
   },
   "nav": {
     "home": "Inicio",
@@ -43,11 +43,11 @@
   "home": {
     "hero": {
       "title": "Donde el estilo comienza.",
-      "lede": "Peluquería y barbería para mujeres y hombres en Carrer Leonor Servera 7, Cala Ratjada. Con cita previa.",
+      "lede": "Peluquería, barbería y estética para mujeres y hombres en Carrer Leonor Servera 7, Cala Ratjada. Con cita previa.",
       "rating": "<num>{rating}</num> de 5 en Google, {count} reseñas"
     },
     "intro": {
-      "text": "Kriado Studio es una peluquería y barbería para mujeres y hombres en Cala Ratjada. Corte, color, mechas, peinados y barba, con cita previa: online en Yeasy o por WhatsApp.",
+      "text": "Kriado Studio es un salón de belleza en el que ofrecemos peluquería, barbería y estética para mujeres y hombres en Cala Ratjada. Corte, color, mechas, peinados, barba, tratamientos faciales, manicura y masajes, con cita previa: online en Yeasy o por WhatsApp.",
       "pending": "[DA_CLIENTE: detalles sobre Carlos y años de actividad]",
       "statement": "Primero escuchamos. Después cortamos.",
       "facts": {
@@ -126,8 +126,8 @@
     },
     "carlos": {
       "title": "Esto es Kriado",
-      "p1": "Kriado Studio nace en 2026 en Mallorca como una marca propia: peluquería y barbería para mujeres y hombres, construida sobre la excelencia técnica, la elegancia y una visión contemporánea del cuidado personal.",
-      "p2": "Detrás de la marca está Carlos Kriado, en la barbería desde 2020 y profesional desde 2022. Hoy Kriado es un equipo: en el salón trabaja también Pau, estilista, y con Kriado Private la experiencia Kriado llega, con total discreción, a villas y hoteles de toda la isla.",
+      "p1": "Kriado Studio nace en 2026 en Mallorca como una marca propia: peluquería, barbería y estética para mujeres y hombres, construida sobre la excelencia técnica, la elegancia y una visión contemporánea del cuidado personal.",
+      "p2": "Detrás de la marca está Carlos Kriado, en la barbería desde 2020 y profesional desde 2022. Hoy Kriado es un equipo: en el salón trabajan también Arturo González, barbero estilista; Mayte Almada, esteticista, y Pau, estilista. Con Kriado Private, la experiencia Kriado llega con total discreción a villas y hoteles de toda la isla.",
       "photoAlt": "El lavacabezas de Kriado Studio, con la marca Kérastase en la pared y los productos en las estanterías",
       "pending": "[DA_CLIENTE: foto de Carlos trabajando]",
       "more": "Más sobre Kriado",
@@ -137,6 +137,7 @@
     "ribbon": [
       "Peluquería",
       "Barbería",
+      "Estética",
       "Cala Ratjada",
       "Con cita previa"
     ],
@@ -188,16 +189,16 @@
     "sections": "Secciones",
     "legalTitle": "Legal",
     "hoursShort": "{days}, {time}",
-    "descriptor": "Peluquería y barbería en Cala Ratjada, Mallorca",
+    "descriptor": "Peluquería, barbería y estética en Cala Ratjada, Mallorca",
     "dayRange": "{from} a {to}",
     "yeasy": "Reservar online (barbería)",
     "google": "Reseñas en Google"
   },
   "locations": {
-    "metaTitle": "Kriado Studio {city}: peluquería y barbería en {street}",
-    "metaDescription": "Entra en Kriado Studio: la fachada, el pasillo y el salón. Dirección, horario, teléfono y WhatsApp de la peluquería y barbería en Cala Ratjada.",
+    "metaTitle": "Kriado Studio {city}: peluquería, barbería y estética en {street}",
+    "metaDescription": "Entra en Kriado Studio: la fachada, el pasillo y el salón. Dirección, horario, teléfono y WhatsApp del salón de peluquería, barbería y estética en Cala Ratjada.",
     "indexTitle": "Ubicaciones",
-    "indexMetaDescription": "Kriado Studio, peluquería y barbería en Mallorca: dirección, horario y cómo llegar a cada sede.",
+    "indexMetaDescription": "Kriado Studio, peluquería, barbería y estética en Mallorca: dirección, horario y cómo llegar a cada sede.",
     "lede": "{street}, {postalCode} {city}. Con cita previa.",
     "infoTitle": "Dirección y horario",
     "localTitle": "El local",
@@ -223,15 +224,15 @@
     "empty": "Todavía no hay fotos en esta categoría. Mira todas o entra en nuestro Instagram.",
     "placeholder": "Foto de un trabajo",
     "metaTitle": "Galería del salón en Cala Ratjada",
-    "metaDescriptionStudio": "El salón de Kriado Studio en Cala Ratjada: espejos iluminados, sala de espera y productos Kérastase. Peluquería y barbería en Carrer Leonor Servera 7.",
+    "metaDescriptionStudio": "El salón de Kriado Studio en Cala Ratjada: espejos iluminados, sala de espera y productos Kérastase. Peluquería, barbería y estética en Carrer Leonor Servera 7.",
     "introStudio": "El salón por dentro, en Carrer Leonor Servera 7. Los cortes y los colores, en Instagram.",
     "introWork": "El mundo de Kriado Studio: estilismo, color y cuidado del cabello, con el sello de la casa."
   },
   "about": {
     "title": "Quiénes somos",
-    "metaDescription": "Kriado Studio, peluquería y barbería en Cala Ratjada fundada en 2026 por Carlos Kriado. Cómo trabajamos, el equipo, Kriado Private y los productos que usamos.",
+    "metaDescription": "Kriado Studio, salón de belleza en Cala Ratjada fundado en 2026 por Carlos Kriado: peluquería, barbería y estética. Cómo trabajamos, el equipo, Kriado Private y los productos que usamos.",
     "photoAlt": "Carlos Kriado trabajando en Kriado Studio",
-    "lead": "Kriado Studio es una peluquería y barbería en Cala Ratjada, fundada en 2026 por Carlos Kriado. Aquí vienen mujeres y hombres de todas las edades.",
+    "lead": "Kriado Studio es un salón de belleza en Cala Ratjada, con peluquería, barbería y estética, fundado en 2026 por Carlos Kriado. Aquí vienen mujeres y hombres de todas las edades.",
     "story": "[DA_CLIENTE: historia de Carlos, 150–200 palabras: cómo empezó, desde cuándo corta, por qué Cala Ratjada]",
     "teamTitle": "El equipo",
     "teamLead": "Cuatro personas, un mismo cuidado por el detalle.",
@@ -240,10 +241,10 @@
     "how2": "Cada servicio tiene su tiempo, de 15 minutos a hora y media: lo ves en la carta antes de reservar.",
     "how3": "Trabajamos con {brands}.",
     "salonAlt": "El salón de Kriado Studio, con los sillones de corte y los espejos iluminados",
-    "metaTitle": "Quiénes somos: peluquería y barbería en Cala Ratjada",
-    "story1": "La barbería tiene su propia carta, de Kriado Essential a Kriado Experience: corte, barba, cejas, lavado y masaje, y también decoloraciones en blanco y toques de color. La peluquería se ocupa del corte de mujer, del color y las mechas, de la permanente, de peinados y recogidos y de los tratamientos de cuidado.",
+    "metaTitle": "Quiénes somos: peluquería, barbería y estética en Cala Ratjada",
+    "story1": "La barbería tiene su propia carta, de Kriado Essential a Kriado Experience: corte, barba, cejas, lavado y masaje, y también decoloraciones en blanco y toques de color. La peluquería se ocupa del corte de mujer, del color y las mechas, de la permanente, de peinados y recogidos y de los tratamientos de cuidado. La estética, con Mayte: limpiezas faciales, depilación, manicura y pedicura, masajes y rituales.",
     "story2": "Carlos empezó en la barbería en 2020, desarrollando su técnica y su pasión por el cuidado masculino, y en 2022 dio el salto al ámbito profesional. En 2026 funda Kriado Studio en Mallorca y convierte su evolución en un proyecto propio, basado en la excelencia técnica, la elegancia y una visión contemporánea del cuidado personal.",
-    "statement1": "Dos oficios, una misma sala.",
+    "statement1": "Tres oficios, una misma sala.",
     "statement2": "Carlos Kriado, fundador.",
     "how4": "Te asesoramos antes de empezar: cada corte, color o cambio de imagen se adapta a tu pelo y a tu estilo.",
     "timelineTitle": "De 2020 a Kriado Studio",
@@ -304,7 +305,7 @@
   },
   "contact": {
     "title": "Contacto",
-    "metaDescription": "Escribe, llama o reserva en Kriado Studio, peluquería y barbería en Carrer Leonor Servera 7, Cala Ratjada. Teléfono y WhatsApp +34 616 08 51 94.",
+    "metaDescription": "Escribe, llama o reserva en Kriado Studio, peluquería, barbería y estética en Carrer Leonor Servera 7, Cala Ratjada. Teléfono y WhatsApp +34 616 08 51 94.",
     "email": "Email",
     "formTitle": "Escríbenos por WhatsApp",
     "name": "Nombre",
