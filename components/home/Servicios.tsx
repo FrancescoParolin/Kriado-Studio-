@@ -4,7 +4,7 @@ import { ButtonLink } from '@/components/Button';
 import { ExternalGlyph } from '@/components/Glyphs';
 import { Section } from '@/components/Section';
 import { DATI } from '@/content/dati';
-import { gallery } from '@/content/gallery';
+import { esteticaPhoto, gallery } from '@/content/gallery';
 import {
   SHOW_PRICES,
   brands,
@@ -24,11 +24,11 @@ import { ServiceTabs } from './ServiceTabs';
 const bookClass =
   'ui inline-flex min-h-12 items-center whitespace-nowrap underline decoration-1 underline-offset-4 hover:decoration-2';
 
-/** Foto vere per ogni gruppo: rituale con asciugamano, colore su capelli lunghi (10 ottobre 2026), la porta del Beauty Salon. */
+/** Foto vere per ogni gruppo: rituale con asciugamano, colore su capelli lunghi (10 ottobre 2026), massaggio in cabina (23 novembre 2026). */
 const GROUP_PHOTO: Record<ServiceGroup, string> = {
   barberia: '/images/galeria/trabajo-02.jpg',
   peluqueria: '/images/galeria/trabajo-01.jpg',
-  estetica: '/images/galeria/beauty-01.jpg',
+  estetica: esteticaPhoto.src,
 };
 
 /** Kriado Private ha una scheda tutta sua sotto la carta della barbería. */
@@ -147,7 +147,7 @@ function GroupPanel({ group, locale }: { group: ServiceGroup; locale: Locale }) 
   const list = services.filter((s) => s.group === group);
   const rows = list.filter((s) => s.id !== PRIVATE_ID);
   const privateService = list.find((s) => s.id === PRIVATE_ID);
-  const photo = gallery.find((g) => g.src === GROUP_PHOTO[group]);
+  const photo = [...gallery, esteticaPhoto].find((g) => g.src === GROUP_PHOTO[group]);
   // Gruppi con sezioni (estética: facial, depilación, manos, masajes): un sottotitolo e una lista per sezione.
   const sections = serviceCategories
     .map((category) => ({ category, items: rows.filter((s) => s.category === category) }))
@@ -165,6 +165,7 @@ function GroupPanel({ group, locale }: { group: ServiceGroup; locale: Locale }) 
               sizes="(min-width: 1440px) 520px, (min-width: 1024px) 40vw, 100vw"
               quality={70}
               className="object-cover"
+              style={photo.focus ? { objectPosition: photo.focus } : undefined}
             />
           </div>
         ) : null}

@@ -166,6 +166,23 @@ const studio: GalleryItem[] = [
 export const gallery: GalleryItem[] = [...work, ...studio];
 
 /**
+ * Foto del gruppo Estética nel listino (da Carlos, 23 novembre 2026): massaggio alla schiena in cabina, con la luce viola.
+ * La cliente è di spalle, non si riconosce. Sta solo accanto ai servizi, non nella galleria.
+ * `focus`: nel taglio largo 3:2 (telefono e tablet) il quadro sale, per non tagliare la testa dell'estetista.
+ */
+export const esteticaPhoto: Img & { focus?: string } = {
+  src: '/images/galeria/estetica-masaje-01.jpg',
+  width: 1080,
+  height: 1350,
+  focus: '50% 32%',
+  alt: {
+    es: 'Masaje de espalda en la cabina de estética de Kriado Studio, con luz violeta',
+    en: 'A back massage in the beauty room at Kriado Studio, under violet light',
+    de: 'Rückenmassage in der Kosmetikkabine von Kriado Studio, in violettem Licht',
+  },
+};
+
+/**
  * Foto dei lavori che mancano, con il nome file da usare (verticali 4:5, 1080×1350).
  * Nella griglia compaiono come segnaposto solo con NEXT_PUBLIC_SHOW_PENDING=1; l'elenco è in DA_CHIEDERE_A_CARLOS.md.
  */
