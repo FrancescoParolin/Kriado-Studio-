@@ -325,20 +325,263 @@ export const products: Product[] = stmntRows.map((row) => ({
   pending: STMNT_PENDING,
 }));
 
-/** La pagina Productos si linka (menu, footer, home, Quiénes somos, sitemap) solo quando c'è almeno un prodotto da mostrare. */
-export const productsLive = showPendingProducts || products.some((p) => !p.pending);
+/**
+ * Una gamma di una marca, senza foto: nome ufficiale (uguale in tutte le lingue) e una riga nostra su a cosa serve.
+ * Kérastase e L'Oréal Professionnel si presentano così finché Carlos o il distributore non danno le foto ufficiali.
+ */
+export type Range = {
+  slug: string;
+  brand: Brand;
+  name: string;
+  description: L10n;
+  pending?: PendingNote;
+};
+
+const RANGE_PENDING: PendingNote = '[DA_CLIENTE: Carlos conferma se questa gamma è in vendita nel salone]';
+
+type RangeRow = Omit<Range, 'brand' | 'pending'>;
+
+/**
+ * Kérastase: le gamme che si leggono sulle confezioni nelle foto dello scaffale (Première, Genesis, Curl Manifesto,
+ * Gloss Absolu, Elixir Ultime, Chronologiste, Spécifique) più quelle che corrispondono ai cartellini dello scaffale
+ * ("Cabello seco", "rubio / con mechas", "coloreado"). Nomi come sul sito ufficiale (27 dicembre 2026).
+ */
+const kerastaseRows: RangeRow[] = [
+  {
+    slug: 'premiere',
+    name: 'Première',
+    description: {
+      es: 'Reparación para el cabello dañado.',
+      en: 'Repair for damaged hair.',
+      de: 'Reparatur für geschädigtes Haar.',
+    },
+  },
+  {
+    slug: 'genesis',
+    name: 'Genesis',
+    description: {
+      es: 'Para el cabello debilitado que se cae o se rompe.',
+      en: 'For weakened hair that falls out or breaks.',
+      de: 'Für geschwächtes Haar, das ausfällt oder bricht.',
+    },
+  },
+  {
+    slug: 'nutritive',
+    name: 'Nutritive',
+    description: {
+      es: 'Nutrición para el cabello seco.',
+      en: 'Nourishment for dry hair.',
+      de: 'Nährende Pflege für trockenes Haar.',
+    },
+  },
+  {
+    slug: 'blond-absolu',
+    name: 'Blond Absolu',
+    description: {
+      es: 'Para el cabello rubio, decolorado o con mechas.',
+      en: 'For blonde, lightened or highlighted hair.',
+      de: 'Für blondes, aufgehelltes oder gesträhntes Haar.',
+    },
+  },
+  {
+    slug: 'chroma-absolu',
+    name: 'Chroma Absolu',
+    description: {
+      es: 'Cuida el cabello teñido y protege el color.',
+      en: 'Cares for coloured hair and protects the colour.',
+      de: 'Pflegt coloriertes Haar und schützt die Farbe.',
+    },
+  },
+  {
+    slug: 'curl-manifesto',
+    name: 'Curl Manifesto',
+    description: {
+      es: 'Hidratación y definición para el cabello rizado.',
+      en: 'Moisture and definition for curly hair.',
+      de: 'Feuchtigkeit und Definition für lockiges Haar.',
+    },
+  },
+  {
+    slug: 'gloss-absolu',
+    name: 'Gloss Absolu',
+    description: {
+      es: 'Brillo y suavidad para el cabello que se encrespa.',
+      en: 'Shine and smoothness for hair that frizzes.',
+      de: 'Glanz und Geschmeidigkeit für Haar, das sich kräuselt.',
+    },
+  },
+  {
+    slug: 'elixir-ultime',
+    name: 'Elixir Ultime',
+    description: {
+      es: 'Brillo para el cabello apagado.',
+      en: 'Shine for dull hair.',
+      de: 'Glanz für stumpfes Haar.',
+    },
+  },
+  {
+    slug: 'chronologiste',
+    name: 'Chronologiste',
+    description: {
+      es: 'Revitaliza el cabello que pierde fuerza con los años.',
+      en: 'Revitalises hair that loses strength with age.',
+      de: 'Revitalisiert Haar, das mit den Jahren an Kraft verliert.',
+    },
+  },
+  {
+    slug: 'specifique',
+    name: 'Spécifique',
+    description: {
+      es: 'Para el cuero cabelludo sensible, graso o con caspa.',
+      en: 'For a sensitive, oily or flaky scalp.',
+      de: 'Für empfindliche, fettige oder schuppige Kopfhaut.',
+    },
+  },
+];
+
+/**
+ * L'Oréal Professionnel: nelle foto del salone non si vede nessun prodotto, quindi queste sono le gamme principali
+ * del sito ufficiale spagnolo (27 dicembre 2026). Carlos dice quali ha davvero.
+ */
+const lorealRows: RangeRow[] = [
+  {
+    slug: 'absolut-repair',
+    name: 'Absolut Repair',
+    description: {
+      es: 'Para el cabello dañado y las puntas abiertas.',
+      en: 'For damaged hair and split ends.',
+      de: 'Für geschädigtes Haar und Spliss.',
+    },
+  },
+  {
+    slug: 'absolut-repair-molecular',
+    name: 'Absolut Repair Molecular',
+    description: {
+      es: 'Para el cabello muy dañado por el color, la decoloración o el calor.',
+      en: 'For hair badly damaged by colour, bleach or heat.',
+      de: 'Für Haar, das durch Farbe, Blondierung oder Hitze stark geschädigt ist.',
+    },
+  },
+  {
+    slug: 'metal-detox',
+    name: 'Metal Detox',
+    description: {
+      es: 'Contra la rotura: fortalece e hidrata el cabello.',
+      en: 'Against breakage: strengthens and hydrates the hair.',
+      de: 'Gegen Haarbruch: stärkt das Haar und spendet Feuchtigkeit.',
+    },
+  },
+  {
+    slug: 'vitamino-color',
+    name: 'Vitamino Color',
+    description: {
+      es: 'Protege el color del cabello teñido.',
+      en: 'Protects the colour of coloured hair.',
+      de: 'Schützt die Farbe von coloriertem Haar.',
+    },
+  },
+  {
+    slug: 'curl-expression',
+    name: 'Curl Expression',
+    description: {
+      es: 'Para rizos y ondas.',
+      en: 'For curls and waves.',
+      de: 'Für Locken und Wellen.',
+    },
+  },
+  {
+    slug: 'scalp-advanced',
+    name: 'Scalp Advanced',
+    description: {
+      es: 'Para el cuero cabelludo con caspa, grasa o sensibilidad.',
+      en: 'For a flaky, oily or sensitive scalp.',
+      de: 'Für schuppige, fettige oder empfindliche Kopfhaut.',
+    },
+  },
+  {
+    slug: 'pro-longer',
+    name: 'Pro Longer',
+    description: {
+      es: 'Para la melena larga con las puntas finas.',
+      en: 'For long hair with thin ends.',
+      de: 'Für langes Haar mit dünnen Spitzen.',
+    },
+  },
+  {
+    slug: 'silver',
+    name: 'Silver',
+    description: {
+      es: 'Para el cabello gris o blanco: neutraliza el tono amarillo.',
+      en: 'For grey or white hair: neutralises yellow tones.',
+      de: 'Für graues oder weißes Haar: neutralisiert den Gelbstich.',
+    },
+  },
+  {
+    slug: 'tecni-art',
+    name: 'Tecni.Art',
+    description: {
+      es: 'Para peinar: fijación, textura y volumen.',
+      en: 'For styling: hold, texture and volume.',
+      de: 'Fürs Styling: Halt, Textur und Volumen.',
+    },
+  },
+];
+
+export const ranges: Range[] = [
+  ...kerastaseRows.map((row) => ({ ...row, brand: 'Kérastase' as const, pending: RANGE_PENDING })),
+  ...lorealRows.map((row) => ({ ...row, brand: "L'Oréal Professionnel" as const, pending: RANGE_PENDING })),
+];
+
+/** La pagina Productos si linka (menu, footer, home, Quiénes somos, sitemap) solo quando c'è almeno un prodotto o una gamma da mostrare. */
+export const productsLive =
+  showPendingProducts || products.some((p) => !p.pending) || ranges.some((r) => !r.pending);
 
 /** Prodotti che si vedono sul sito, per marca. */
 export function visibleProducts(brand: Brand) {
   return products.filter((p) => p.brand === brand && (showPendingProducts || !p.pending));
 }
 
-/** Sezioni della pagina, nell'ordine: àncora, foto dello scaffale (vuoto = niente foto). */
-export const brandSections: Array<{ brand: Brand; anchor: 'stmnt' | 'kerastase' | 'loreal'; photo?: Img }> = [
-  { brand: 'STMNT', anchor: 'stmnt' },
+/** Gamme che si vedono sul sito, per marca. */
+export function visibleRanges(brand: Brand) {
+  return ranges.filter((r) => r.brand === brand && (showPendingProducts || !r.pending));
+}
+
+/**
+ * Logo di una marca: solo file ufficiali (brand book, Carlos, distributore), mai ridisegnati.
+ * SVG in un colore solo in public/images/marcas/; la pagina lo usa come maschera, quindi prende il colore del testo.
+ */
+export type BrandLogo = { src: string; width: number; height: number };
+
+export type BrandSectionData = {
+  brand: Brand;
+  anchor: 'stmnt' | 'kerastase' | 'loreal';
+  /** Vuoto = niente logo: resta il nome scritto con i caratteri del sito. */
+  logo?: BrandLogo;
+  /** "Salón partner" (Paro, 26 dicembre 2026). Con `pending` si vede solo nelle anteprime, finché Carlos non conferma per quali marche vale. */
+  partner?: { pending?: PendingNote };
+  /** Foto dello scaffale (vuoto = niente foto). */
+  photo?: Img;
+};
+
+/** La riga "Salón partner" si vede se è confermata, oppure nelle anteprime. */
+export function showPartner(section: BrandSectionData) {
+  return Boolean(section.partner && (showPendingProducts || !section.partner.pending));
+}
+
+const PARTNER_PENDING: PendingNote = '[DA_CLIENTE: Carlos conferma di quali marche il salone è salón partner]';
+
+/** Sezioni della pagina, nell'ordine. */
+export const brandSections: BrandSectionData[] = [
+  {
+    brand: 'STMNT',
+    anchor: 'stmnt',
+    // Dalla copertina del brand book (scripts/extrae-logo-stmnt.py).
+    logo: { src: '/images/marcas/stmnt.svg', width: 206.4, height: 97.98 },
+  },
   {
     brand: 'Kérastase',
     anchor: 'kerastase',
+    partner: { pending: PARTNER_PENDING },
     photo: {
       src: '/images/productos/kerastase-estanteria-01.jpg',
       width: 1048,
@@ -350,5 +593,5 @@ export const brandSections: Array<{ brand: Brand; anchor: 'stmnt' | 'kerastase' 
       },
     },
   },
-  { brand: "L'Oréal Professionnel", anchor: 'loreal' },
+  { brand: "L'Oréal Professionnel", anchor: 'loreal', partner: { pending: PARTNER_PENDING } },
 ];

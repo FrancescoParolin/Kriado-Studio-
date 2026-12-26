@@ -3,7 +3,16 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ButtonLink } from '@/components/Button';
 import { Words } from '@/components/motion/Words';
 import { Section } from '@/components/Section';
-import { brandSections, productUses, visibleProducts, type Product } from '@/content/products';
+import {
+  brandSections,
+  productUses,
+  showPartner,
+  visibleProducts,
+  visibleRanges,
+  type BrandLogo,
+  type Product,
+  type Range,
+} from '@/content/products';
 import type { Locale } from '@/i18n/routing';
 import { resolveImage } from '@/lib/images';
 import { links } from '@/lib/site';
@@ -38,6 +47,37 @@ function ProductItem({ product, locale, tone }: { product: Product; locale: Loca
   );
 }
 
+/** Una gamma senza foto: nome ufficiale e una riga su a cosa serve. Si usa finché non ci sono foto ufficiali dei prodotti. */
+function RangeList({ items, locale, tone }: { items: Range[]; locale: Locale; tone: Tone }) {
+  const muted = tone === 'dark' ? 'text-hueso' : 'text-gris';
+  return (
+    <ul className="mt-6 grid grid-cols-1 gap-x-[var(--gutter)] gap-y-8 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-y-10">
+      {items.map((r) => (
+        <li key={r.slug} data-reveal="up">
+          <p className={`leading-snug font-semibold ${tone === 'dark' ? 'text-blanco' : ''}`}>{r.name}</p>
+          <p className={`mt-1 ${muted}`}>{r.description[locale]}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Logo ufficiale della marca in un colore solo: il file fa da maschera e prende il colore del testo
+ * (nero sulle bande chiare, bianco su quelle scure). Decorativo: il nome è scritto subito sotto.
+ */
+function Logo({ logo, tone }: { logo: BrandLogo; tone: Tone }) {
+  const mask = `url(${logo.src}) left center / contain no-repeat`;
+  return (
+    <span
+      aria-hidden
+      data-reveal="up"
+      className={`mb-6 block h-12 max-w-[11rem] lg:mb-8 lg:h-16 lg:max-w-[14rem] ${tone === 'dark' ? 'bg-blanco' : 'bg-negro'}`}
+      style={{ aspectRatio: `${logo.width} / ${logo.height}`, mask, WebkitMask: mask }}
+    />
+  );
+}
+
 function ProductList({ items, locale, tone, className = '' }: { items: Product[]; locale: Locale; tone: Tone; className?: string }) {
   return (
     <ul className={`${GRID} ${className}`.trim()}>
@@ -49,18 +89,21 @@ function ProductList({ items, locale, tone, className = '' }: { items: Product[]
 }
 
 /**
- * Una marca: titolo, riga di fatto, foto dello scaffale se c'è, poi i prodotti confermati divisi per uso
- * (lo styling anche per collezione, come nel brand book: quattro prodotti per barbiere).
- * Senza prodotti confermati la riga di fatto finisce con "Pregúntanos por la gama disponible" e c'è il bottone.
+ * Una marca: logo ufficiale se c'è il file, titolo, "Salón partner" dove vale, riga di fatto, foto dello scaffale
+ * se c'è, poi le gamme (solo testo) e i prodotti confermati divisi per uso (lo styling anche per collezione,
+ * come nel brand book: quattro prodotti per barbiere).
+ * Senza gamme né prodotti confermati la riga di fatto finisce con "Pregúntanos por la gama disponible" e c'è il bottone.
  */
 export function BrandSection({ section, tone }: { section: BrandSectionData; tone: Tone }) {
   const t = useTranslations('products');
   const tc = useTranslations('cta');
   const locale = useLocale() as Locale;
   const items = visibleProducts(section.brand);
+  const ranges = visibleRanges(section.brand);
+  const empty = items.length === 0 && ranges.length === 0;
   const headingId = `${section.anchor}-titulo`;
   const textKey = `text.${section.anchor}` as const;
-  const lead = [t.has(textKey) ? t(textKey) : null, items.length ? null : t('askRange')].filter(Boolean).join(' ');
+  const lead = [t.has(textKey) ? t(textKey) : null, empty ? t('askRange') : null].filter(Boolean).join(' ');
   // Tre bottoni con lo stesso testo e messaggi diversi: la marca la sente anche chi usa un lettore di schermo.
   const ask = (
     <ButtonLink href={links.whatsapp(t('whatsapp', { brand: section.brand }))} tone={tone} newTab>
@@ -73,15 +116,21 @@ export function BrandSection({ section, tone }: { section: BrandSectionData; ton
     <Section tone={tone} id={section.anchor} labelledBy={headingId}>
       <div className="grid-12 gap-y-10 lg:items-center">
         <div className={`col-span-12 ${section.photo ? 'lg:col-span-5' : 'lg:col-span-8'}`}>
+          {section.logo ? <Logo logo={section.logo} tone={tone} /> : null}
           <h2 id={headingId} data-reveal="words" className={`display-l ${tone === 'dark' ? 'text-blanco' : ''}`}>
             <Words text={section.brand} />
           </h2>
+          {showPartner(section) ? (
+            <p data-reveal="up" className={`ui mt-3 lg:mt-4 ${tone === 'dark' ? 'text-oro' : ''}`}>
+              {t('partner')}
+            </p>
+          ) : null}
           {lead ? (
             <p data-reveal="up" className="lead mt-4 max-w-[44ch] lg:mt-6">
               {lead}
             </p>
           ) : null}
-          {items.length === 0 ? <div className="mt-8">{ask}</div> : null}
+          {empty ? <div className="mt-8">{ask}</div> : null}
         </div>
         {section.photo ? (
           // Su telefono la foto viene prima del testo, come nel listino; l'ordine per i lettori di schermo non cambia.
@@ -99,8 +148,14 @@ export function BrandSection({ section, tone }: { section: BrandSectionData; ton
         ) : null}
       </div>
 
-      {items.length > 0 ? (
+      {!empty ? (
         <>
+          {ranges.length > 0 ? (
+            <div className="mt-14 lg:mt-20">
+              <h3 className="wordmark text-[1.375rem] lg:text-[1.75rem]">{t('ranges')}</h3>
+              <RangeList items={ranges} locale={locale} tone={tone} />
+            </div>
+          ) : null}
           {productUses.map((use) => {
             const list = items.filter((p) => p.use === use);
             if (!list.length) return null;
