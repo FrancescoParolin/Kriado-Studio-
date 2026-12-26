@@ -1,4 +1,4 @@
-// Quattro glifi in tutto il sito: WhatsApp, menu, chiudi, link esterno. Disegnati qui, nessuna libreria di icone.
+// Cinque glifi in tutto il sito: WhatsApp, Instagram, menu, chiudi, link esterno. Disegnati qui, nessuna libreria di icone.
 
 type GlyphProps = { className?: string };
 
@@ -16,6 +16,17 @@ export function WhatsAppGlyph({ className = 'size-6' }: GlyphProps) {
         d="M9.03 7.6c.27-.27.72-.24.95.07l1 1.43c.2.28.17.66-.07.9l-.62.62a6.2 6.2 0 0 0 3.09 3.09l.62-.62a.7.7 0 0 1 .9-.07l1.43 1c.31.23.34.68.07.95l-.63.63c-.58.58-1.45.79-2.23.5a8.3 8.3 0 0 1-5.04-5.04c-.29-.78-.08-1.65.5-2.23l.03-.23Z"
         fill="currentColor"
       />
+    </svg>
+  );
+}
+
+/** Instagram: accanto ai profili delle marche nella pagina Productos. */
+export function InstagramGlyph({ className = 'size-5' }: GlyphProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" />
     </svg>
   );
 }

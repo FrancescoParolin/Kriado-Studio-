@@ -96,6 +96,10 @@
       "privateMeta": "Toda Mallorca · Reserva con {from} a {to} días de antelación",
       "privateAsk": "Preguntar por WhatsApp"
     },
+    "brands": {
+      "partners": "Partners oficiales",
+      "title": "Marcas con las que trabajamos"
+    },
     "gallery": {
       "title": "Trabajos recientes",
       "titleStudio": "El studio",

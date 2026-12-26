@@ -547,7 +547,7 @@ export function visibleRanges(brand: Brand) {
 }
 
 /**
- * Logo di una marca: solo file ufficiali (brand book, Carlos, distributore), mai ridisegnati.
+ * Logo di una marca: solo file ufficiali (brand book, sito della marca, Carlos, distributore), mai ridisegnati.
  * SVG in un colore solo in public/images/marcas/; la pagina lo usa come maschera, quindi prende il colore del testo.
  */
 export type BrandLogo = { src: string; width: number; height: number };
@@ -557,6 +557,8 @@ export type BrandSectionData = {
   anchor: 'stmnt' | 'kerastase' | 'loreal';
   /** Vuoto = niente logo: resta il nome scritto con i caratteri del sito. */
   logo?: BrandLogo;
+  /** Profilo Instagram ufficiale della marca, senza @ (dal brand book o dal sito ufficiale). */
+  instagram?: string;
   /** "Salón partner" (Paro, 26 dicembre 2026). Con `pending` si vede solo nelle anteprime, finché Carlos non conferma per quali marche vale. */
   partner?: { pending?: PendingNote };
   /** Foto dello scaffale (vuoto = niente foto). */
@@ -575,12 +577,17 @@ export const brandSections: BrandSectionData[] = [
   {
     brand: 'STMNT',
     anchor: 'stmnt',
-    // Dalla copertina del brand book (scripts/extrae-logo-stmnt.py).
+    // Dalla copertina del brand book (scripts/extrae-logo-stmnt.py). Instagram: ultima pagina del brand book.
     logo: { src: '/images/marcas/stmnt.svg', width: 206.4, height: 97.98 },
+    instagram: 'stmntgrooming',
+    partner: { pending: PARTNER_PENDING },
   },
   {
     brand: 'Kérastase',
     anchor: 'kerastase',
+    // Logo e Instagram dal sito ufficiale kerastase.com (27 dicembre 2026, scripts/prepara-logos.py).
+    logo: { src: '/images/marcas/kerastase.svg', width: 823.12, height: 233.15 },
+    instagram: 'kerastase_official',
     partner: { pending: PARTNER_PENDING },
     photo: {
       src: '/images/productos/kerastase-estanteria-01.jpg',
@@ -593,5 +600,15 @@ export const brandSections: BrandSectionData[] = [
       },
     },
   },
-  { brand: "L'Oréal Professionnel", anchor: 'loreal', partner: { pending: PARTNER_PENDING } },
+  {
+    brand: "L'Oréal Professionnel",
+    anchor: 'loreal',
+    // Logo e Instagram dal sito ufficiale lorealprofessionnel.es (27 dicembre 2026, scripts/prepara-logos.py).
+    logo: { src: '/images/marcas/loreal-professionnel.svg', width: 682, height: 265.06 },
+    instagram: 'lorealpro',
+    partner: { pending: PARTNER_PENDING },
+  },
 ];
+
+/** Il nastro dei loghi in home si intitola "Partners oficiales" solo se vale per tutte le marche (confermato, o nelle anteprime). */
+export const showOfficialPartners = brandSections.every(showPartner);

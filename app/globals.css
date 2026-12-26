@@ -629,6 +629,29 @@ html[data-intro='done'] .intro {
   -webkit-text-stroke: 1px var(--color-hueso);
 }
 
+/* Nastro dei loghi delle marche in home: scorre da solo, piano; si ferma al passaggio del mouse e con "riduci movimento". */
+.logo-track {
+  animation: logo-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.logo-strip:hover .logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    animation: none;
+    padding-left: var(--pad);
+  }
+}
+
 /* Marchio come maschera colorabile (vedi LogoMark). */
 .logo-mark {
   background-color: currentColor;

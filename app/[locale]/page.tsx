@@ -6,6 +6,7 @@ import { BarberShopJsonLd } from '@/components/BarberShopJsonLd';
 import { Carlos } from '@/components/home/Carlos';
 import { GaleriaPreview } from '@/components/home/GaleriaPreview';
 import { HomeIntro } from '@/components/home/HomeIntro';
+import { Marcas } from '@/components/home/Marcas';
 import { Opiniones } from '@/components/home/Opiniones';
 import { Presentacion } from '@/components/home/Presentacion';
 import { Reserva } from '@/components/home/Reserva';
@@ -52,6 +53,7 @@ export default async function HomePage({ params }: Props) {
         label={t('recorrido.label')}
       />
       <Presentacion live={live} />
+      <Marcas />
       <Servicios />
       <Reserva live={live} />
       {/* Nastro di parole che scorre di lato con lo scroll: passaggio dal bianco della prenotazione al nero della galleria. */}

@@ -96,6 +96,10 @@
       "privateMeta": "Ganz Mallorca · Buchung {from} bis {to} Tage im Voraus",
       "privateAsk": "Per WhatsApp fragen"
     },
+    "brands": {
+      "partners": "Offizielle Partner",
+      "title": "Marken, mit denen wir arbeiten"
+    },
     "gallery": {
       "title": "Aktuelle Arbeiten",
       "titleStudio": "Das Studio",

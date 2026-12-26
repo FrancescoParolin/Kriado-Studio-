@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { ButtonLink } from '@/components/Button';
+import { BrandLogoMark } from '@/components/BrandLogoMark';
+import { ButtonLink, ExternalLink } from '@/components/Button';
+import { InstagramGlyph } from '@/components/Glyphs';
 import { Words } from '@/components/motion/Words';
 import { Section } from '@/components/Section';
 import {
@@ -9,7 +11,6 @@ import {
   showPartner,
   visibleProducts,
   visibleRanges,
-  type BrandLogo,
   type Product,
   type Range,
 } from '@/content/products';
@@ -62,22 +63,6 @@ function RangeList({ items, locale, tone }: { items: Range[]; locale: Locale; to
   );
 }
 
-/**
- * Logo ufficiale della marca in un colore solo: il file fa da maschera e prende il colore del testo
- * (nero sulle bande chiare, bianco su quelle scure). Decorativo: il nome è scritto subito sotto.
- */
-function Logo({ logo, tone }: { logo: BrandLogo; tone: Tone }) {
-  const mask = `url(${logo.src}) left center / contain no-repeat`;
-  return (
-    <span
-      aria-hidden
-      data-reveal="up"
-      className={`mb-6 block h-12 max-w-[11rem] lg:mb-8 lg:h-16 lg:max-w-[14rem] ${tone === 'dark' ? 'bg-blanco' : 'bg-negro'}`}
-      style={{ aspectRatio: `${logo.width} / ${logo.height}`, mask, WebkitMask: mask }}
-    />
-  );
-}
-
 function ProductList({ items, locale, tone, className = '' }: { items: Product[]; locale: Locale; tone: Tone; className?: string }) {
   return (
     <ul className={`${GRID} ${className}`.trim()}>
@@ -116,7 +101,12 @@ export function BrandSection({ section, tone }: { section: BrandSectionData; ton
     <Section tone={tone} id={section.anchor} labelledBy={headingId}>
       <div className="grid-12 gap-y-10 lg:items-center">
         <div className={`col-span-12 ${section.photo ? 'lg:col-span-5' : 'lg:col-span-8'}`}>
-          {section.logo ? <Logo logo={section.logo} tone={tone} /> : null}
+          {section.logo ? (
+            // Logo ufficiale sopra il nome: nero sulle bande chiare, bianco su quelle scure.
+            <div data-reveal="up" className="mb-6 lg:mb-8">
+              <BrandLogoMark logo={section.logo} className={`h-12 lg:h-16 ${tone === 'dark' ? 'bg-blanco' : 'bg-negro'}`} />
+            </div>
+          ) : null}
           <h2 id={headingId} data-reveal="words" className={`display-l ${tone === 'dark' ? 'text-blanco' : ''}`}>
             <Words text={section.brand} />
           </h2>
@@ -130,7 +120,19 @@ export function BrandSection({ section, tone }: { section: BrandSectionData; ton
               {lead}
             </p>
           ) : null}
-          {empty ? <div className="mt-8">{ask}</div> : null}
+          {section.instagram ? (
+            // Profilo ufficiale della marca, in piccolo: glifo e nome del profilo.
+            <p data-reveal="up" className="mt-4 lg:mt-6">
+              <ExternalLink
+                href={`https://www.instagram.com/${section.instagram}/`}
+                className={`ui inline-flex min-h-12 items-center gap-2 ${tone === 'dark' ? 'text-blanco' : ''}`}
+              >
+                <InstagramGlyph className="size-5 shrink-0" />
+                <span className="sr-only">Instagram </span>@{section.instagram}
+              </ExternalLink>
+            </p>
+          ) : null}
+          {empty ? <div className="mt-4">{ask}</div> : null}
         </div>
         {section.photo ? (
           // Su telefono la foto viene prima del testo, come nel listino; l'ordine per i lettori di schermo non cambia.
