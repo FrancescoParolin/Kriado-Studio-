@@ -6,6 +6,7 @@
   "nav": {
     "home": "Home",
     "gallery": "Gallery",
+    "products": "Products",
     "about": "About",
     "locations": "Locations",
     "contact": "Contact",
@@ -34,7 +35,6 @@
   },
   "whatsapp": {
     "booking": "Hi, I'd like to book an appointment at Kriado Studio. When do you have availability?",
-    "product": "Hi, I saw a product on your website and wanted to ask about it.",
     "private": "Hi, I'd like some information about Kriado Private."
   },
   "recorrido": {
@@ -95,12 +95,6 @@
       "count": "{count} services",
       "privateMeta": "All of Mallorca · Book {from} to {to} days ahead",
       "privateAsk": "Ask on WhatsApp"
-    },
-    "products": {
-      "title": "For sale in the studio",
-      "text": "Everything you see here is in stock at the shop. Looking for something specific? Just ask.",
-      "all": "All",
-      "filter": "Filter products"
     },
     "gallery": {
       "title": "Recent work",
@@ -227,6 +221,28 @@
     "metaDescriptionStudio": "Inside Kriado Studio in Cala Ratjada: lit mirrors, waiting area and Kérastase products. Hair, barber and beauty salon on Carrer Leonor Servera 7.",
     "introStudio": "Inside the salon on Carrer Leonor Servera 7. For cuts and colour, see our Instagram.",
     "introWork": "The world of Kriado Studio: styling, colour and hair care, with the house signature."
+  },
+  "products": {
+    "metaTitle": "STMNT, Kérastase and L'Oréal products in Cala Ratjada",
+    "metaDescription": "STMNT Grooming Goods, Kérastase and L'Oréal Professionnel products at Kriado Studio, hairdresser, barber and beauty salon in Cala Ratjada. Ask us on WhatsApp.",
+    "title": "Products",
+    "lede": "We work with STMNT, Kérastase and L'Oréal Professionnel. What you see on our shelves is for sale in the salon; not sure which one suits you? Just ask.",
+    "brandsNav": "Brands",
+    "uses": {
+      "lavar": "Wash",
+      "cuidar": "Care",
+      "barba": "Beard and shave",
+      "peinar": "Style"
+    },
+    "text": {
+      "stmnt": "STMNT Grooming Goods was founded by three barbers, each behind one of its three styling collections. The rest of the range is care for hair, beard and skin.",
+      "kerastase": "In the salon we arrange Kérastase by hair type: fine, blonde or highlighted, curly, coloured, dry and damaged."
+    },
+    "askRange": "Ask us what's available.",
+    "whatsapp": "Hi, I wanted to ask about your {brand} products.",
+    "askAbout": "about {brand}",
+    "link": "See products",
+    "footerLink": "Products for sale"
   },
   "about": {
     "title": "About us",

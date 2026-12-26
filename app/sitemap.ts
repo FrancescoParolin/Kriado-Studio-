@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { locations } from '@/content/locations';
+import { productsLive } from '@/content/products';
 import { routing } from '@/i18n/routing';
 import { absoluteUrl } from '@/lib/metadata';
 
@@ -16,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/politica-de-privacidad',
     '/politica-de-cookies',
   ];
+  // Productos solo quando c'è almeno un prodotto confermato da mostrare.
+  if (productsLive) pages.splice(2, 0, '/productos');
   // Con più sedi ogni sede ha la sua pagina; con una sola vive su /ubicaciones.
   if (locations.length > 1) {
     for (const l of locations) pages.push({ pathname: '/ubicaciones/[slug]', params: { slug: l.slug } });

@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { DATI } from '@/content/dati';
 import { directionsUrl, mainLocation } from '@/content/locations';
+import { productsLive } from '@/content/products';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { bookingHref } from '@/lib/booking-href';
@@ -66,6 +67,11 @@ export function Footer({ horario }: { horario?: Horario }) {
             <LogoMark className="h-16 w-20 text-blanco lg:h-20 lg:w-[6.25rem]" />
             <p className="wordmark mt-6 text-[1.75rem] text-oro lg:text-[2.1875rem]">Kriado Studio</p>
             <p className="mt-4">{t('home.hero.title')}</p>
+            {productsLive ? (
+              <Link href="/productos" className={`link mt-2 ${TAP}`}>
+                {t('products.footerLink')}
+              </Link>
+            ) : null}
           </div>
           <Column title={t('footer.visit')}>
             <address className="mt-2 not-italic">

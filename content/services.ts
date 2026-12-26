@@ -28,8 +28,8 @@ export type Service = {
 /** I prezzi veri (Yeasy) restano nei dati ma non si mostrano: decisione di Paro del 9 ottobre 2026. Per mostrarli basta mettere true. */
 export const SHOW_PRICES = false;
 
-/** Marche con cui lavora il salone, da Carlos (9 ottobre 2026); "L'Oréal Professionnel" come sui flaconi in salone (foto dell'11 ottobre). Five Am (uomo) non si cita: Carlos la sostituirà con una di alta gamma. */
-export const brands = ['Kérastase', "L'Oréal Professionnel"];
+// Le marche (Kérastase, L'Oréal Professionnel, STMNT) stanno in content/products.ts, con la pagina Productos.
+// Five Am (uomo) non si cita: Carlos la sostituirà con una di alta gamma (9 ottobre 2026).
 
 // Prima la barbería: ha prezzi e durate veri (Yeasy). La peluquería ha i prezzi da confermare. Poi l'estetica (Mayte).
 export const serviceGroups: ServiceGroup[] = ['barberia', 'peluqueria', 'estetica'];

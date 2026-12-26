@@ -7,6 +7,7 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/galeria': { es: '/galeria', en: '/gallery', de: '/galerie' },
+    '/productos': { es: '/productos', en: '/products', de: '/produkte' },
     '/quienes-somos': { es: '/quienes-somos', en: '/about', de: '/ueber-uns' },
     '/ubicaciones': { es: '/ubicaciones', en: '/locations', de: '/standorte' },
     '/ubicaciones/[slug]': {

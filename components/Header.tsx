@@ -14,9 +14,10 @@ import { LogoMark } from './LogoMark';
 
 type NavHref = Exclude<Pathname, '/ubicaciones/[slug]'>;
 
-const NAV: Array<{ href: NavHref; key: 'home' | 'gallery' | 'about' | 'locations' | 'contact' }> = [
+const NAV: Array<{ href: NavHref; key: 'home' | 'gallery' | 'products' | 'about' | 'locations' | 'contact' }> = [
   { href: '/', key: 'home' },
   { href: '/galeria', key: 'gallery' },
+  { href: '/productos', key: 'products' },
   { href: '/quienes-somos', key: 'about' },
   { href: '/ubicaciones', key: 'locations' },
   { href: '/contacto', key: 'contact' },
@@ -30,7 +31,7 @@ function isActive(pathname: string, href: NavHref) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Header() {
+export function Header({ showProducts }: { showProducts: boolean }) {
   const t = useTranslations();
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -165,7 +166,7 @@ export function Header() {
             <div className="wrap flex flex-1 flex-col pt-6 pb-10">
               <nav aria-label={t('nav.main')}>
                 <ul className="flex flex-col">
-                  {NAV.map((item) => {
+                  {NAV.filter((item) => showProducts || item.href !== '/productos').map((item) => {
                     const active = isActive(pathname, item.href);
                     return (
                       <li key={item.key}>

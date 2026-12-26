@@ -6,6 +6,7 @@
   "nav": {
     "home": "Start",
     "gallery": "Galerie",
+    "products": "Produkte",
     "about": "Über uns",
     "locations": "Standorte",
     "contact": "Kontakt",
@@ -34,7 +35,6 @@
   },
   "whatsapp": {
     "booking": "Hallo, ich möchte gern einen Termin bei Kriado Studio buchen. Wann habt ihr Zeit?",
-    "product": "Hallo, ich habe auf eurer Website ein Produkt gesehen und hätte eine Frage dazu.",
     "private": "Hallo, ich hätte gern Infos zu Kriado Private."
   },
   "recorrido": {
@@ -95,12 +95,6 @@
       "count": "{count} Leistungen",
       "privateMeta": "Ganz Mallorca · Buchung {from} bis {to} Tage im Voraus",
       "privateAsk": "Per WhatsApp fragen"
-    },
-    "products": {
-      "title": "Im Studio erhältlich",
-      "text": "Alles, was du hier siehst, gibt es bei uns im Laden. Du suchst etwas Bestimmtes? Frag einfach.",
-      "all": "Alle",
-      "filter": "Produkte filtern"
     },
     "gallery": {
       "title": "Aktuelle Arbeiten",
@@ -227,6 +221,28 @@
     "metaDescriptionStudio": "Der Salon von Kriado Studio in Cala Ratjada: beleuchtete Spiegel, Wartebereich, Kérastase-Produkte. Friseur, Barbershop und Kosmetik in der Carrer Leonor Servera 7.",
     "introStudio": "Der Salon von innen, in der Carrer Leonor Servera 7. Schnitte und Farben findest du auf Instagram.",
     "introWork": "Die Welt von Kriado Studio: Styling, Farbe und Haarpflege, mit der Handschrift des Hauses."
+  },
+  "products": {
+    "metaTitle": "Produkte von STMNT, Kérastase und L'Oréal in Cala Ratjada",
+    "metaDescription": "Produkte von STMNT Grooming Goods, Kérastase und L'Oréal Professionnel bei Kriado Studio, Friseur, Barbershop und Kosmetik in Cala Ratjada. Frag uns per WhatsApp.",
+    "title": "Produkte",
+    "lede": "Wir arbeiten mit STMNT, Kérastase und L'Oréal Professionnel. Was du in unseren Regalen siehst, kannst du im Salon kaufen. Du weißt nicht, was zu dir passt? Frag uns einfach.",
+    "brandsNav": "Marken",
+    "uses": {
+      "lavar": "Waschen",
+      "cuidar": "Pflegen",
+      "barba": "Bart und Rasur",
+      "peinar": "Styling"
+    },
+    "text": {
+      "stmnt": "STMNT Grooming Goods wurde von drei Barbieren gegründet, jeder von ihnen steht für eine der drei Styling-Kollektionen. Der Rest der Linie ist Pflege für Haar, Bart und Haut.",
+      "kerastase": "Im Salon sortieren wir Kérastase nach Haartyp: fein, blond oder mit Strähnen, lockig, coloriert, trocken und geschädigt."
+    },
+    "askRange": "Frag uns, was gerade da ist.",
+    "whatsapp": "Hallo, ich wollte nach den Produkten von {brand} fragen.",
+    "askAbout": "zu {brand}",
+    "link": "Zu den Produkten",
+    "footerLink": "Produkte im Salon"
   },
   "about": {
     "title": "Über uns",

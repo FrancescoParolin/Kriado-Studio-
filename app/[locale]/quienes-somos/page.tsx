@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { hasLocale } from 'next-intl';
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/components/Button';
 import { Pending, Section } from '@/components/Section';
 import { mainLocation } from '@/content/locations';
-import { brands } from '@/content/services';
+import { brandList, productsLive } from '@/content/products';
+import { Link } from '@/i18n/navigation';
 import { gallery, type GalleryItem } from '@/content/gallery';
 import { aboutFallbackPhoto, carlosPhoto, team } from '@/content/team';
 import { DATI } from '@/content/dati';
@@ -39,7 +40,6 @@ export default async function QuienesSomosPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale });
-  const format = await getFormatter({ locale });
   // Niente immagini segnaposto: senza la foto di Carlos si usa il salone vero.
   const hasCarlos = hasRealImage(carlosPhoto.src);
   const photo = hasCarlos ? carlosPhoto : aboutFallbackPhoto;
@@ -283,7 +283,17 @@ export default async function QuienesSomosPage({ params }: Props) {
             {[
               t('about.how1'),
               t('about.how2'),
-              t('about.how3', { brands: format.list(brands, { type: 'conjunction' }) }),
+              <>
+                {t('about.how3', { brands: brandList(locale) })}
+                {productsLive ? (
+                  <>
+                    {' '}
+                    <Link href="/productos" className="link">
+                      {t('products.link')}
+                    </Link>
+                  </>
+                ) : null}
+              </>,
               t('about.how4'),
             ].map((text, i) => (
               <li key={i} data-reveal="up" className="grid grid-cols-[3rem_1fr] gap-4 py-6 lg:grid-cols-[5rem_1fr]">

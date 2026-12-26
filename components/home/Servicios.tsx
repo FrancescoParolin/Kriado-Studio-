@@ -7,7 +7,6 @@ import { DATI } from '@/content/dati';
 import { esteticaPhoto, gallery } from '@/content/gallery';
 import {
   SHOW_PRICES,
-  brands,
   bundleSaving,
   serviceCategories,
   serviceGroups,
@@ -15,6 +14,8 @@ import {
   type Service,
   type ServiceGroup,
 } from '@/content/services';
+import { brandList, productsLive } from '@/content/products';
+import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { resolveImage } from '@/lib/images';
 import { links } from '@/lib/site';
@@ -202,7 +203,6 @@ function GroupPanel({ group, locale }: { group: ServiceGroup; locale: Locale }) 
 export function Servicios() {
   const t = useTranslations();
   const locale = useLocale() as Locale;
-  const format = useFormatter();
   const groups = serviceGroups.filter((g) => services.some((s) => s.group === g));
 
   return (
@@ -223,7 +223,15 @@ export function Servicios() {
         ))}
       />
       <p className="mt-10 lg:mt-12">
-        {t('home.services.brands', { brands: format.list(brands, { type: 'conjunction' }) })}
+        {t('home.services.brands', { brands: brandList(locale) })}
+        {productsLive ? (
+          <>
+            {' '}
+            <Link href="/productos" className="link">
+              {t('products.link')}
+            </Link>
+          </>
+        ) : null}
       </p>
     </Section>
   );

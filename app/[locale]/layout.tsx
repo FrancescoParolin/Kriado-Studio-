@@ -6,6 +6,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { productsLive } from '@/content/products';
 import { MobileBar } from '@/components/MobileBar';
 import { Intro, introScript } from '@/components/motion/Intro';
 import { MotionObserver } from '@/components/motion/MotionObserver';
@@ -76,7 +77,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <Intro />
         <NextIntlClientProvider messages={clientMessages}>
           <MotionObserver />
-          <Header />
+          <Header showProducts={productsLive} />
           <main id="contenido" tabIndex={-1} className="outline-none">
             {children}
           </main>
