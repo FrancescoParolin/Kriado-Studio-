@@ -61,7 +61,6 @@
       "statementB": "Then we cut.",
       "ratingFact": "{count} reviews on Google",
       "hoursFact": "{days}, {time}",
-      "privateFact": "An exclusive service at villas and hotels across the island",
       "seeMenu": "See the menu"
     },
     "services": {

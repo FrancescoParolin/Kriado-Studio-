@@ -102,16 +102,22 @@ export function BrandSection({ section, tone }: { section: BrandSectionData; ton
       <div className="grid-12 gap-y-10 lg:items-center">
         <div className={`col-span-12 ${section.photo ? 'lg:col-span-5' : 'lg:col-span-8'}`}>
           {section.logo ? (
-            // Logo ufficiale sopra il nome: nero sulle bande chiare, bianco su quelle scure.
-            <div data-reveal="up" className="mb-6 lg:mb-8">
-              <BrandLogoMark logo={section.logo} className={`h-12 lg:h-16 ${tone === 'dark' ? 'bg-blanco' : 'bg-negro'}`} />
-            </div>
-          ) : null}
-          <h2 id={headingId} data-reveal="words" className={`display-l ${tone === 'dark' ? 'text-blanco' : ''}`}>
-            <Words text={section.brand} />
-          </h2>
+            // Il logo ufficiale fa da titolo (Paro, 27 dicembre 2026: "solo il logo, senza ripetere il nome sotto").
+            // Nero sulle bande chiare, bianco su quelle scure. Il nome resta nel titolo per chi non vede e per Google.
+            <h2 id={headingId} data-reveal="up">
+              <span className="sr-only">{section.brand}</span>
+              <BrandLogoMark
+                logo={section.logo}
+                className={`h-[4.5rem] max-w-full lg:h-24 ${tone === 'dark' ? 'bg-blanco' : 'bg-negro'}`}
+              />
+            </h2>
+          ) : (
+            <h2 id={headingId} data-reveal="words" className={`display-l ${tone === 'dark' ? 'text-blanco' : ''}`}>
+              <Words text={section.brand} />
+            </h2>
+          )}
           {showPartner(section) ? (
-            <p data-reveal="up" className={`ui mt-3 lg:mt-4 ${tone === 'dark' ? 'text-oro' : ''}`}>
+            <p data-reveal="up" className={`ui ${section.logo ? 'mt-5 lg:mt-6' : 'mt-3 lg:mt-4'} ${tone === 'dark' ? 'text-oro' : ''}`}>
               {t('partner')}
             </p>
           ) : null}

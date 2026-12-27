@@ -32,7 +32,7 @@ export function Footer({ horario }: { horario?: Horario }) {
   const { address } = mainLocation;
   const hours = useHoursSummary(horario);
   return (
-    <footer data-tone="dark" className="band bg-negro text-hueso">
+    <footer data-tone="dark" className="band bar-clear bg-negro text-hueso">
       <div className="wrap">
         {/* Chiusura: l'invito a prenotare, come ultima cosa che si vede. */}
         <div className="grid-12 gap-y-8 border-b border-gris pb-14 lg:pb-20">

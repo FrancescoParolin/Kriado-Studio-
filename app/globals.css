@@ -14,8 +14,8 @@
 
 :root {
   --header-h: 64px;
-  /* Altezza della barra fissa su telefono e tablet (components/MobileBar.tsx); 0 da 1024px in su. */
-  --bar-h: calc(64px + env(safe-area-inset-bottom));
+  /* Spazio che la barra fissa occupa in fondo su telefono e tablet (components/MobileBar.tsx): 64px di barra, 12px sopra e lo stacco dal bordo; 0 da 1024px in su. */
+  --bar-h: calc(76px + max(12px, env(safe-area-inset-bottom)));
   --gutter: 24px;
   /* Margine laterale su griglia 8px: 24 telefono, 40 tablet, 72 desktop largo. */
   --pad: 24px;
@@ -77,7 +77,6 @@
   }
 
   body {
-    padding-bottom: var(--bar-h);
     background: var(--color-blanco);
     color: var(--color-negro);
     font-family: var(--font-sans);
@@ -627,6 +626,35 @@ html[data-intro='done'] .intro {
 .ribbon-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--color-hueso);
+}
+
+/* Barra in basso su telefono: vetro scuro che lascia intravedere la pagina, sfocata. Niente gradienti: un filo di luce sul bordo e un'ombra sotto. */
+.liquid-bar {
+  background: rgb(0 0 0 / 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 12px 32px -12px rgb(0 0 0 / 0.5);
+}
+
+/* Dove il browser non sa sfocare lo sfondo, la barra resta quasi piena: il testo si legge sempre. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-bar {
+    background: rgb(0 0 0 / 0.92);
+  }
+}
+
+/* La barra galleggia e lascia vedere la pagina: lo spazio per lei lo tiene il footer (nero), non il body (bianco). */
+.bar-clear {
+  padding-bottom: calc(80px + var(--bar-h));
+}
+
+@media (min-width: 1024px) {
+  .bar-clear {
+    padding-bottom: 128px;
+  }
 }
 
 /* Nastro dei loghi delle marche in home: scorre da solo, piano; si ferma al passaggio del mouse e con "riduci movimento". */

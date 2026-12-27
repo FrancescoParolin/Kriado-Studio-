@@ -12,7 +12,7 @@ import { useHoursSummary } from '@/lib/use-hours-summary';
 
 /**
  * Apertura dopo l'hero: la frase della casa in grande e centrata (seconda metà in contorno),
- * poi il testo e tre dati vivi (stelle, aperto adesso, Kriado Private).
+ * poi il testo e due dati vivi (stelle, aperto adesso). Kriado Private sta solo più sotto, nella carta dei servizi.
  */
 export function Presentacion({ live }: { live: Live }) {
   const { rating } = live;
@@ -73,11 +73,6 @@ export function Presentacion({ live }: { live: Live }) {
               <OpenStatus className="text-[1.375rem] lg:text-[1.75rem]" horario={live.semana} />
             </dd>
             <dd className="text-gris">{t('home.intro.hoursFact', hours)}</dd>
-          </div>
-          <div data-reveal="up" style={{ '--d': 2 } as CSSProperties} className="grid gap-2 py-5">
-            <dt className="sr-only">Kriado Private</dt>
-            <dd className="wordmark text-[1.75rem] lg:text-[2.1875rem]">Kriado Private</dd>
-            <dd className="text-gris">{t('home.intro.privateFact')}</dd>
           </div>
         </dl>
       </div>
