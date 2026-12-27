@@ -36,9 +36,9 @@ function ProductItem({ product, locale, tone }: { product: Product; locale: Loca
           width={product.image.width}
           height={product.image.height}
           alt=""
-          sizes="(min-width: 1440px) 320px, (min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
+          sizes={PHOTO_SIZES}
           quality={70}
-          className="soft aspect-square w-full bg-hueso object-cover"
+          className={PHOTO}
         />
       ) : null}
       <p className="mt-4 leading-snug font-semibold">{product.name[locale]}</p>
@@ -48,9 +48,40 @@ function ProductItem({ product, locale, tone }: { product: Product; locale: Loca
   );
 }
 
-/** Una gamma senza foto: nome ufficiale e una riga su a cosa serve. Si usa finché non ci sono foto ufficiali dei prodotti. */
+/** Riquadro della foto di un prodotto: quadrato su hueso, uguale per i prodotti e per le gamme. */
+const PHOTO = 'soft aspect-square w-full bg-hueso object-cover';
+const PHOTO_SIZES = '(min-width: 1440px) 320px, (min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw';
+
+/**
+ * Le gamme di una marca. Con le foto: stessa griglia dei prodotti, la foto ufficiale del prodotto principale su hueso,
+ * il nome della gamma e una riga su a cosa serve. Senza foto (anche una sola che manca): elenco di solo testo.
+ */
 function RangeList({ items, locale, tone }: { items: Range[]; locale: Locale; tone: Tone }) {
   const muted = tone === 'dark' ? 'text-hueso' : 'text-gris';
+  if (items.every((r) => r.photo)) {
+    return (
+      <ul className={`${GRID} mt-6 lg:mt-8`}>
+        {items.map((r) =>
+          r.photo ? (
+            <li key={r.slug} data-reveal="up">
+              {/* L'alt dice quale prodotto della gamma si vede: sotto c'è scritto solo il nome della gamma. */}
+              <Image
+                src={resolveImage(r.photo.src)}
+                width={r.photo.width}
+                height={r.photo.height}
+                alt={r.photo.alt[locale]}
+                sizes={PHOTO_SIZES}
+                quality={70}
+                className={PHOTO}
+              />
+              <p className={`mt-4 leading-snug font-semibold ${tone === 'dark' ? 'text-blanco' : ''}`}>{r.name}</p>
+              <p className={`mt-1 ${muted}`}>{r.description[locale]}</p>
+            </li>
+          ) : null,
+        )}
+      </ul>
+    );
+  }
   return (
     <ul className="mt-6 grid grid-cols-1 gap-x-[var(--gutter)] gap-y-8 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-y-10">
       {items.map((r) => (
@@ -75,7 +106,7 @@ function ProductList({ items, locale, tone, className = '' }: { items: Product[]
 
 /**
  * Una marca: logo ufficiale se c'è il file, titolo, "Salón partner" dove vale, riga di fatto, foto dello scaffale
- * se c'è, poi le gamme (solo testo) e i prodotti confermati divisi per uso (lo styling anche per collezione,
+ * se c'è, poi le gamme (con la foto ufficiale del prodotto principale, o solo testo) e i prodotti confermati divisi per uso (lo styling anche per collezione,
  * come nel brand book: quattro prodotti per barbiere).
  * Senza gamme né prodotti confermati la riga di fatto finisce con "Pregúntanos por la gama disponible" e c'è il bottone.
  */

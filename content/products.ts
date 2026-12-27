@@ -326,20 +326,82 @@ export const products: Product[] = stmntRows.map((row) => ({
 }));
 
 /**
- * Una gamma di una marca, senza foto: nome ufficiale (uguale in tutte le lingue) e una riga nostra su a cosa serve.
- * Kérastase e L'Oréal Professionnel si presentano così finché Carlos o il distributore non danno le foto ufficiali.
+ * Una gamma di una marca: nome ufficiale (uguale in tutte le lingue), una riga nostra su a cosa serve e, se c'è,
+ * la foto ufficiale del suo prodotto principale. Kérastase e L'Oréal Professionnel si presentano così, per gamme.
  */
 export type Range = {
   slug: string;
   brand: Brand;
   name: string;
   description: L10n;
+  /**
+   * Foto ufficiale di un prodotto della gamma, presa dal sito della marca su richiesta di Paro (27 dicembre 2026):
+   * quadrata, fondo hueso (scripts/procesa-productos.mjs; origine in _entrada/<marca>-web/ORIGEN.md).
+   * L'alt dice quale prodotto si vede. Sono foto della marca: restano nelle anteprime finché Carlos non conferma.
+   */
+  photo?: Img;
   pending?: PendingNote;
 };
 
 const RANGE_PENDING: PendingNote = '[DA_CLIENTE: Carlos conferma se questa gamma è in vendita nel salone]';
 
-type RangeRow = Omit<Range, 'brand' | 'pending'>;
+type RangeRow = Omit<Range, 'brand' | 'pending' | 'photo'>;
+
+const rangePhoto = (file: string, alt: L10n): Img => ({ src: `/images/productos/${file}.jpg`, width: 800, height: 800, alt });
+
+/** Kérastase: il prodotto che si vede nella foto di ogni gamma (nomi francesi, uguali in tutte le lingue). */
+const kerastaseShown: Record<string, string> = {
+  premiere: 'Bain Décalcifiant Réparateur',
+  genesis: 'Bain Hydra-Fortifiant',
+  nutritive: 'Bain Satin',
+  'blond-absolu': 'Bain Lumière',
+  'chroma-absolu': 'Bain Chroma Respect',
+  'curl-manifesto': 'Crème de Jour Fondamentale',
+  'gloss-absolu': 'Bain Crème Hydra-Glaze',
+  'elixir-ultime': "L'Huile Originale",
+  chronologiste: 'Bain Régénérant',
+  specifique: 'Bain Divalent',
+};
+
+function kerastasePhoto(row: RangeRow): Img | undefined {
+  const product = kerastaseShown[row.slug];
+  if (!product) return undefined;
+  return rangePhoto(`kerastase-${row.slug}`, {
+    es: `${product} de Kérastase ${row.name}`,
+    en: `Kérastase ${row.name} ${product}`,
+    de: `${product} von Kérastase ${row.name}`,
+  });
+}
+
+/** L'Oréal Professionnel: nella foto c'è lo shampoo della gamma; per Tecni.Art lo spray Pli Shaper. */
+const lorealShown = new Set([
+  'absolut-repair',
+  'absolut-repair-molecular',
+  'metal-detox',
+  'vitamino-color',
+  'curl-expression',
+  'scalp-advanced',
+  'pro-longer',
+  'silver',
+  'tecni-art',
+]);
+
+function lorealPhoto(row: RangeRow): Img | undefined {
+  if (!lorealShown.has(row.slug)) return undefined;
+  const alt: L10n =
+    row.slug === 'tecni-art'
+      ? {
+          es: "Spray Pli Shaper de L'Oréal Professionnel Tecni.Art",
+          en: "L'Oréal Professionnel Tecni.Art Pli Shaper spray",
+          de: "Pli Shaper Spray von L'Oréal Professionnel Tecni.Art",
+        }
+      : {
+          es: `Champú ${row.name} de L'Oréal Professionnel`,
+          en: `L'Oréal Professionnel ${row.name} shampoo`,
+          de: `${row.name} Shampoo von L'Oréal Professionnel`,
+        };
+  return rangePhoto(`loreal-${row.slug}`, alt);
+}
 
 /**
  * Kérastase: le gamme che si leggono sulle confezioni nelle foto dello scaffale (Première, Genesis, Curl Manifesto,
@@ -528,8 +590,13 @@ const lorealRows: RangeRow[] = [
 ];
 
 export const ranges: Range[] = [
-  ...kerastaseRows.map((row) => ({ ...row, brand: 'Kérastase' as const, pending: RANGE_PENDING })),
-  ...lorealRows.map((row) => ({ ...row, brand: "L'Oréal Professionnel" as const, pending: RANGE_PENDING })),
+  ...kerastaseRows.map((row) => ({ ...row, brand: 'Kérastase' as const, photo: kerastasePhoto(row), pending: RANGE_PENDING })),
+  ...lorealRows.map((row) => ({
+    ...row,
+    brand: "L'Oréal Professionnel" as const,
+    photo: lorealPhoto(row),
+    pending: RANGE_PENDING,
+  })),
 ];
 
 /** La pagina Productos si linka (menu, footer, home, Quiénes somos, sitemap) solo quando c'è almeno un prodotto o una gamma da mostrare. */
