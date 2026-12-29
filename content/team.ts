@@ -1,10 +1,16 @@
 import { DATI } from './dati';
 import type { Img } from './types';
 
+/** I tre settori del salone, nell'ordine in cui "Quiénes somos" li elenca. */
+export const teamSectors = ['barberia', 'peluqueria', 'estetica'] as const;
+export type TeamSector = (typeof teamSectors)[number];
+
 export type TeamMember = {
   /** Testi in messages: about.team.<key>.role, .text, .alt */
   key: 'carlos' | 'arturo' | 'mayte' | 'pau';
   name: string;
+  /** Il suo settore (Paro, 29 dicembre 2026): stessi nomi dei gruppi del listino, home.services.groups.<sector>. */
+  sector: TeamSector;
   image: Omit<Img, 'alt'>;
 };
 
@@ -42,8 +48,31 @@ export const aboutFallbackPhoto: Omit<Img, 'alt'> = {
  * Ritratti sul muro bianco del salone, in bianco e nero (luce uniforme tra quattro scatti diversi), 4:5, occhi alla stessa altezza.
  */
 export const team: TeamMember[] = [
-  { key: 'carlos', name: DATI.titular, image: { src: '/images/equipo/retrato-carlos.jpg', width: 1080, height: 1350 } },
-  { key: 'arturo', name: 'Arturo González', image: { src: '/images/equipo/retrato-arturo.jpg', width: 1032, height: 1290 } },
-  { key: 'mayte', name: 'Mayte Almada', image: { src: '/images/equipo/retrato-mayte.jpg', width: 784, height: 980 } },
-  { key: 'pau', name: 'Pau', image: { src: '/images/equipo/retrato-pau.jpg', width: 1080, height: 1350 } },
+  {
+    key: 'carlos',
+    name: DATI.titular,
+    sector: 'barberia',
+    image: { src: '/images/equipo/retrato-carlos.jpg', width: 1080, height: 1350 },
+  },
+  {
+    key: 'arturo',
+    name: 'Arturo González',
+    sector: 'barberia',
+    image: { src: '/images/equipo/retrato-arturo.jpg', width: 1032, height: 1290 },
+  },
+  {
+    key: 'mayte',
+    name: 'Mayte Almada',
+    sector: 'estetica',
+    image: { src: '/images/equipo/retrato-mayte.jpg', width: 784, height: 980 },
+  },
+  {
+    key: 'pau',
+    name: 'Pau',
+    sector: 'peluqueria',
+    image: { src: '/images/equipo/retrato-pau.jpg', width: 1080, height: 1350 },
+  },
 ];
+
+/** Nome di battesimo ("Arturo González" → "Arturo"): così "Quiénes somos" elenca chi lavora in ogni settore. */
+export const firstName = (member: TeamMember) => member.name.split(' ')[0] ?? member.name;

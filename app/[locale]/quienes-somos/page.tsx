@@ -9,7 +9,7 @@ import { mainLocation } from '@/content/locations';
 import { brandList, productsLive } from '@/content/products';
 import { Link } from '@/i18n/navigation';
 import { gallery, type GalleryItem } from '@/content/gallery';
-import { aboutFallbackPhoto, carlosPhoto, team } from '@/content/team';
+import { aboutFallbackPhoto, carlosPhoto, firstName, team, teamSectors } from '@/content/team';
 import { DATI } from '@/content/dati';
 import { highlights } from '@/content/reviews';
 import type { CSSProperties } from 'react';
@@ -48,6 +48,8 @@ export default async function QuienesSomosPage({ params }: Props) {
   // Accanto a "Carlos Kriado, fundador.": Carlos durante il rituale con l'asciugamano caldo.
   const carlosAtWork = gallery.find((g) => g.src === '/images/galeria/trabajo-02.jpg') as GalleryItem;
   const photoA = { src: carlosAtWork.src, alt: carlosAtWork.alt[locale] };
+  // "Carlos y Arturo", "Carlos and Arturo", "Carlos und Arturo": l'inglese del sito è britannico.
+  const firstNames = new Intl.ListFormat(locale === 'en' ? 'en-GB' : locale, { type: 'conjunction' });
   // Recensione vera che nomina qualcuno del team (estratto della scheda Google, oggi solo su Pau): va nella sua scheda.
   const reviewAbout = (name: string) => highlights.find((h) => h.text.startsWith(`${name.split(' ')[0]} `));
 
@@ -106,6 +108,19 @@ export default async function QuienesSomosPage({ params }: Props) {
               <p data-reveal="up" className="lead">
                 {t('about.lead')}
               </p>
+              {/* Chi fa cosa: i settori con i nomi di battesimo, come li ha dettati Carlos. */}
+              <dl
+                data-reveal="up"
+                style={{ '--d': 1 } as CSSProperties}
+                className="mt-8 divide-y divide-hueso border-y border-hueso"
+              >
+                {teamSectors.map((sector) => (
+                  <div key={sector} className="grid grid-cols-[8rem_1fr] gap-4 py-4 sm:grid-cols-[9rem_1fr]">
+                    <dt className="font-semibold">{t(`home.services.groups.${sector}`)}</dt>
+                    <dd>{firstNames.format(team.filter((m) => m.sector === sector).map(firstName))}</dd>
+                  </div>
+                ))}
+              </dl>
               <p data-reveal="words" className="quote mt-8">
                 <Words text={t('about.statement1')} />
               </p>
