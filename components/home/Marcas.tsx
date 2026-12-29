@@ -28,8 +28,13 @@ export function Marcas() {
           </Link>
         ) : null}
       </div>
-      {/* I lettori di schermo leggono le marche una volta sola, non il nastro ripetuto. */}
-      <p className="sr-only">{brandList(locale)}</p>
+      {/* I lettori di schermo leggono le marche una volta sola, non il nastro ripetuto: solo quelle che il nastro mostra. */}
+      <p className="sr-only">
+        {brandList(
+          locale,
+          brandSections.map((s) => s.brand),
+        )}
+      </p>
       <div aria-hidden="true" className="mt-6 overflow-hidden lg:mt-8">
         <div className="logo-track flex w-max items-center">
           {Array.from({ length: LAPS }, (_, lap) =>

@@ -1,13 +1,19 @@
 import type { Locale } from '@/i18n/routing';
 import type { Img, L10n, PendingNote } from './types';
 
-/** Marche con cui lavora il salone (Carlos, 18 dicembre 2026). Nomi esatti come sulle confezioni. */
+/** Marche che hanno una sezione nella pagina prodotti (Carlos, 18 dicembre 2026). Nomi esatti come sulle confezioni. */
 export const brands = ['STMNT', 'Kérastase', "L'Oréal Professionnel"] as const;
 export type Brand = (typeof brands)[number];
 
-/** Le marche in una frase ("STMNT, Kérastase y L'Oréal Professionnel"); l'inglese del sito è britannico, senza virgola prima di "and". */
-export function brandList(locale: Locale) {
-  return new Intl.ListFormat(locale === 'en' ? 'en-GB' : locale, { type: 'conjunction' }).format(brands);
+/**
+ * Marche con cui lavora il salone, nell'ordine dettato da Paro il 29 dicembre 2026 (aggiunta Alfaparf).
+ * Alfaparf per ora compare solo nelle frasi: niente logo, niente sezione prodotti finché Carlos non dice cosa mostrare.
+ */
+export const salonBrands = ['Kérastase', "L'Oréal Professionnel", 'STMNT', 'Alfaparf'] as const;
+
+/** Le marche in una frase ("Kérastase, L'Oréal Professionnel, STMNT y Alfaparf"); l'inglese del sito è britannico, senza virgola prima di "and". */
+export function brandList(locale: Locale, list: readonly string[] = salonBrands) {
+  return new Intl.ListFormat(locale === 'en' ? 'en-GB' : locale, { type: 'conjunction' }).format(list);
 }
 
 /** Gruppi per uso, nell'ordine della pagina. Barba e rasatura insieme: da sola la barba avrebbe un prodotto. */

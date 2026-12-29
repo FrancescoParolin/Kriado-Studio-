@@ -83,7 +83,7 @@
         "manos": "Manicure and pedicure",
         "masajes": "Massages and rituals"
       },
-      "brands": "In the salon you will find {brands}.",
+      "brands": "In the salon we work with {brands}.",
       "onRequest": "On request",
       "popular": "A favourite.",
       "saving": "You save {amount}.",
