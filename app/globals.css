@@ -659,7 +659,8 @@ html[data-intro='done'] .intro {
 
 /* Nastro dei loghi delle marche in home: scorre da solo, piano; si ferma al passaggio del mouse e con "riduci movimento". */
 .logo-track {
-  animation: logo-scroll 48s linear infinite;
+  /* 66s con quattro marche: la stessa velocità dei 48s che aveva con tre (il nastro è più lungo di un 38%). */
+  animation: logo-scroll 66s linear infinite;
   will-change: transform;
 }
 

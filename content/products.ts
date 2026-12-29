@@ -683,5 +683,14 @@ export const brandSections: BrandSectionData[] = [
   },
 ];
 
+/**
+ * Marche del nastro dei loghi in home: quelle con una sezione nella pagina prodotti, più Alfaparf (Paro, 29 dicembre 2026),
+ * che per ora ha solo il logo. Logo di Alfaparf Milano Professional dal sito ufficiale alfaparfmilanopro.com (scripts/prepara-logos.py).
+ */
+export const stripBrands: { key: string; brand: string; logo?: BrandLogo }[] = [
+  ...brandSections.map((s) => ({ key: s.anchor, brand: s.brand as string, logo: s.logo })),
+  { key: 'alfaparf', brand: 'Alfaparf', logo: { src: '/images/marcas/alfaparf-milano.svg', width: 226.31, height: 68.07 } },
+];
+
 /** Il nastro dei loghi in home si intitola "Partners oficiales" solo se vale per tutte le marche (confermato, o nelle anteprime). */
 export const showOfficialPartners = brandSections.every(showPartner);

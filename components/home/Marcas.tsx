@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { BrandLogoMark } from '@/components/BrandLogoMark';
-import { brandList, brandSections, productsLive, showOfficialPartners } from '@/content/products';
+import { brandList, productsLive, showOfficialPartners, stripBrands } from '@/content/products';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 
@@ -9,7 +9,7 @@ const LAPS = 8;
 
 /**
  * Nastro delle marche sotto la presentazione (Paro, 27 dicembre 2026): i loghi scorrono da soli, piano, su fondo hueso.
- * Dove manca il file ufficiale del logo si scrive il nome con i caratteri del sito. Fermo con "riduci movimento" e al passaggio del mouse.
+ * Le marche sono quelle di stripBrands (dal 29 dicembre 2026 anche Alfaparf). Dove manca il file ufficiale del logo si scrive il nome con i caratteri del sito. Fermo con "riduci movimento" e al passaggio del mouse.
  * Il titolo dice "Partners oficiales" solo se è confermato per tutte le marche (o nelle anteprime); altrimenti resta neutro.
  * Senza data-tone: così la banda dei servizi che segue tiene il suo spazio sopra.
  */
@@ -32,14 +32,14 @@ export function Marcas() {
       <p className="sr-only">
         {brandList(
           locale,
-          brandSections.map((s) => s.brand),
+          stripBrands.map((s) => s.brand),
         )}
       </p>
       <div aria-hidden="true" className="mt-6 overflow-hidden lg:mt-8">
         <div className="logo-track flex w-max items-center">
           {Array.from({ length: LAPS }, (_, lap) =>
-            brandSections.map((s) => (
-              <span key={`${lap}-${s.anchor}`} className="flex shrink-0 items-center pr-14 lg:pr-28">
+            stripBrands.map((s) => (
+              <span key={`${lap}-${s.key}`} className="flex shrink-0 items-center pr-14 lg:pr-28">
                 {s.logo ? (
                   <BrandLogoMark logo={s.logo} className="h-11 bg-negro lg:h-16" />
                 ) : (
