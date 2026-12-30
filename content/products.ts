@@ -333,7 +333,8 @@ export const products: Product[] = stmntRows.map((row) => ({
 
 /**
  * Una gamma di una marca: nome ufficiale (uguale in tutte le lingue), una riga nostra su a cosa serve e, se c'è,
- * la foto ufficiale del suo prodotto principale. Kérastase e L'Oréal Professionnel si presentano così, per gamme.
+ * la foto ufficiale del suo prodotto principale. Kérastase si presenta così, per gamme.
+ * L'Oréal Professionnel usa lo stesso riquadro per i suoi prodotti singoli (vedi `lorealRows` e `listUse`).
  */
 export type Range = {
   slug: string;
@@ -361,7 +362,8 @@ const kerastaseShown: Record<string, string> = {
   genesis: 'Bain Hydra-Fortifiant',
   nutritive: 'Bain Satin',
   'blond-absolu': 'Bain Lumière',
-  'chroma-absolu': 'Bain Chroma Respect',
+  // Carlos, 30 dicembre 2026: "mejor el pequeño". Sul sito ufficiale il flacone piccolo è il Bain Riche (250 ml).
+  'chroma-absolu': 'Bain Riche Chroma Respect',
   'curl-manifesto': 'Crème de Jour Fondamentale',
   'gloss-absolu': 'Bain Crème Hydra-Glaze',
   'elixir-ultime': "L'Huile Originale",
@@ -379,34 +381,15 @@ function kerastasePhoto(row: RangeRow): Img | undefined {
   });
 }
 
-/** L'Oréal Professionnel: nella foto c'è lo shampoo della gamma; per Tecni.Art lo spray Pli Shaper. */
-const lorealShown = new Set([
-  'absolut-repair',
-  'absolut-repair-molecular',
-  'metal-detox',
-  'vitamino-color',
-  'curl-expression',
-  'scalp-advanced',
-  'pro-longer',
-  'silver',
-  'tecni-art',
-]);
+/** L'Oréal Professionnel: una riga è un prodotto; `kind` dice che cos'è (spray, laca, espuma) e serve solo per l'alt della foto. */
+type LorealRow = RangeRow & { kind: L10n };
 
-function lorealPhoto(row: RangeRow): Img | undefined {
-  if (!lorealShown.has(row.slug)) return undefined;
-  const alt: L10n =
-    row.slug === 'tecni-art'
-      ? {
-          es: "Spray Pli Shaper de L'Oréal Professionnel Tecni.Art",
-          en: "L'Oréal Professionnel Tecni.Art Pli Shaper spray",
-          de: "Pli Shaper Spray von L'Oréal Professionnel Tecni.Art",
-        }
-      : {
-          es: `Champú ${row.name} de L'Oréal Professionnel`,
-          en: `L'Oréal Professionnel ${row.name} shampoo`,
-          de: `${row.name} Shampoo von L'Oréal Professionnel`,
-        };
-  return rangePhoto(`loreal-${row.slug}`, alt);
+function lorealPhoto(row: LorealRow): Img {
+  return rangePhoto(`loreal-${row.slug}`, {
+    es: `${row.kind.es} ${row.name} de L'Oréal Professionnel`,
+    en: `L'Oréal Professionnel ${row.name} ${row.kind.en}`,
+    de: `${row.name} ${row.kind.de} von L'Oréal Professionnel`,
+  });
 }
 
 /**
@@ -508,100 +491,117 @@ const kerastaseRows: RangeRow[] = [
 ];
 
 /**
- * L'Oréal Professionnel: nelle foto del salone non si vede nessun prodotto, quindi queste sono le gamme principali
- * del sito ufficiale spagnolo (27 dicembre 2026). Carlos dice quali ha davvero.
+ * L'Oréal Professionnel: i prodotti che il salone ha davvero, letti dalle cinque foto degli scaffali mandate da Paro
+ * il 30 dicembre 2026 (_entrada/loreal-salon-fotos/). Non sono gamme ma prodotti singoli, tutti per lo styling:
+ * stesso riquadro delle gamme (foto ufficiale su hueso, nome, una riga nostra) e in pagina il titolo è "Peinar".
+ * Nomi come sulle confezioni di oggi, uguali in tutte le lingue. Volume Dust: in salone c'è ancora la confezione di
+ * prima, che dice "Super Dust". Ordine: prima di pettinare, forma, volume, fissaggio.
+ * Foto e pagine ufficiali: _entrada/loreal-salon/ORIGEN.md.
  */
-const lorealRows: RangeRow[] = [
+const lorealRows: LorealRow[] = [
   {
-    slug: 'absolut-repair',
-    name: 'Absolut Repair',
+    slug: 'all-in-1-performer',
+    name: 'Tecni.Art All-in-1 Performer',
+    kind: { es: 'Spray', en: 'spray', de: 'Spray' },
     description: {
-      es: 'Para el cabello dañado y las puntas abiertas.',
-      en: 'For damaged hair and split ends.',
-      de: 'Für geschädigtes Haar und Spliss.',
+      es: 'Spray sin aclarado para antes de peinar: desenreda, da brillo y protege del calor.',
+      en: 'Leave-in spray to use before styling: detangles, adds shine and protects from heat.',
+      de: 'Leave-in-Spray vor dem Styling: entwirrt, gibt Glanz und schützt vor Hitze.',
     },
   },
   {
-    slug: 'absolut-repair-molecular',
-    name: 'Absolut Repair Molecular',
+    slug: 'steampod-serum',
+    name: 'SteamPod Smoothing Treatment',
+    kind: { es: 'Sérum', en: 'serum', de: 'Serum' },
     description: {
-      es: 'Para el cabello muy dañado por el color, la decoloración o el calor.',
-      en: 'For hair badly damaged by colour, bleach or heat.',
-      de: 'Für Haar, das durch Farbe, Blondierung oder Hitze stark geschädigt ist.',
+      es: 'Sérum alisador: controla el encrespamiento, protege del calor y da brillo.',
+      en: 'Smoothing serum: controls frizz, protects from heat and adds shine.',
+      de: 'Glättendes Serum: bändigt Frizz, schützt vor Hitze und gibt Glanz.',
     },
   },
   {
-    slug: 'metal-detox',
-    name: 'Metal Detox',
+    slug: 'flex-pli',
+    name: 'Tecni.Art Flex Pli',
+    kind: { es: 'Spray', en: 'spray', de: 'Spray' },
     description: {
-      es: 'Contra la rotura: fortalece e hidrata el cabello.',
-      en: 'Against breakage: strengthens and hydrates the hair.',
-      de: 'Gegen Haarbruch: stärkt das Haar und spendet Feuchtigkeit.',
+      es: 'Spray termoactivo para el brushing y las ondas: da forma y memoria al peinado.',
+      en: 'Heat-activated spray for blow-dries and waves: gives the style shape and memory.',
+      de: 'Hitzeaktives Spray für Föhnfrisuren und Wellen: gibt der Frisur Form und Halt.',
     },
   },
   {
-    slug: 'vitamino-color',
-    name: 'Vitamino Color',
+    slug: 'flex-curl-definer',
+    name: 'Tecni.Art Flex Curl Definer',
+    kind: { es: 'Crema', en: 'cream', de: 'Creme' },
     description: {
-      es: 'Protege el color del cabello teñido.',
-      en: 'Protects the colour of coloured hair.',
-      de: 'Schützt die Farbe von coloriertem Haar.',
+      es: 'Crema para rizos: los define y controla el encrespamiento.',
+      en: 'Curl cream: defines curls and controls frizz.',
+      de: 'Lockencreme: definiert die Locken und bändigt Frizz.',
     },
   },
   {
-    slug: 'curl-expression',
-    name: 'Curl Expression',
+    slug: 'volume-extra-full',
+    name: 'Tecni.Art Volume Extra Full',
+    kind: { es: 'Espuma', en: 'mousse', de: 'Schaumfestiger' },
     description: {
-      es: 'Para rizos y ondas.',
-      en: 'For curls and waves.',
-      de: 'Für Locken und Wellen.',
+      es: 'Espuma de fijación extrafuerte para dar el máximo volumen.',
+      en: 'Extra-strong-hold mousse for maximum volume.',
+      de: 'Schaumfestiger mit extra starkem Halt für maximales Volumen.',
     },
   },
   {
-    slug: 'scalp-advanced',
-    name: 'Scalp Advanced',
+    slug: 'volume-dust',
+    name: 'Tecni.Art Volume Dust',
+    kind: { es: 'Polvo', en: 'powder', de: 'Puder' },
     description: {
-      es: 'Para el cuero cabelludo con caspa, grasa o sensibilidad.',
-      en: 'For a flaky, oily or sensitive scalp.',
-      de: 'Für schuppige, fettige oder empfindliche Kopfhaut.',
+      es: 'Polvo texturizante: da volumen en la raíz con acabado mate.',
+      en: 'Texturising powder: volume at the roots with a matte finish.',
+      de: 'Texturpuder: Volumen am Ansatz mit mattem Finish.',
     },
   },
   {
-    slug: 'pro-longer',
-    name: 'Pro Longer',
+    slug: 'volume-refresh',
+    name: 'Tecni.Art Volume Refresh',
+    kind: { es: 'Champú en seco', en: 'dry shampoo', de: 'Trockenshampoo' },
     description: {
-      es: 'Para la melena larga con las puntas finas.',
-      en: 'For long hair with thin ends.',
-      de: 'Für langes Haar mit dünnen Spitzen.',
+      es: 'Champú en seco invisible que absorbe la grasa y refresca el cabello.',
+      en: 'Invisible dry shampoo that absorbs oil and freshens the hair.',
+      de: 'Unsichtbares Trockenshampoo: nimmt Fett auf und frischt das Haar auf.',
     },
   },
   {
-    slug: 'silver',
-    name: 'Silver',
+    slug: 'fix-anti-frizz',
+    name: 'Tecni.Art Fix Anti-Frizz',
+    kind: { es: 'Laca', en: 'hairspray', de: 'Haarspray' },
     description: {
-      es: 'Para el cabello gris o blanco: neutraliza el tono amarillo.',
-      en: 'For grey or white hair: neutralises yellow tones.',
-      de: 'Für graues oder weißes Haar: neutralisiert den Gelbstich.',
+      es: 'Laca de fijación fuerte que protege del encrespamiento y de la humedad.',
+      en: 'Strong-hold hairspray that protects against frizz and humidity.',
+      de: 'Haarspray mit starkem Halt, schützt vor Frizz und Feuchtigkeit.',
     },
   },
   {
-    slug: 'tecni-art',
-    name: 'Tecni.Art',
+    slug: 'infinium-pure',
+    name: 'Infinium Pure',
+    kind: { es: 'Laca', en: 'hairspray', de: 'Haarspray' },
     description: {
-      es: 'Para peinar: fijación, textura y volumen.',
-      en: 'For styling: hold, texture and volume.',
-      de: 'Fürs Styling: Halt, Textur und Volumen.',
+      es: 'Laca hipoalergénica de fijación fuerte, que no apelmaza.',
+      en: 'Hypoallergenic strong-hold hairspray that does not weigh the hair down.',
+      de: 'Hypoallergenes Haarspray mit starkem Halt, das nicht beschwert.',
     },
   },
 ];
 
+/** I prodotti L'Oréal si vedono negli scaffali, ma le foto sono della marca: in anteprima finché Carlos non dà l'ok. */
+const LOREAL_PENDING: PendingNote =
+  "[DA_CLIENTE: Carlos conferma che questi prodotti L'Oréal sono in vendita e dà l'ok alle foto della marca]";
+
 export const ranges: Range[] = [
   ...kerastaseRows.map((row) => ({ ...row, brand: 'Kérastase' as const, photo: kerastasePhoto(row), pending: RANGE_PENDING })),
-  ...lorealRows.map((row) => ({
+  ...lorealRows.map(({ kind, ...row }) => ({
     ...row,
     brand: "L'Oréal Professionnel" as const,
-    photo: lorealPhoto(row),
-    pending: RANGE_PENDING,
+    photo: lorealPhoto({ kind, ...row }),
+    pending: LOREAL_PENDING,
   })),
 ];
 
@@ -636,6 +636,8 @@ export type BrandSectionData = {
   partner?: { pending?: PendingNote };
   /** Foto dello scaffale (vuoto = niente foto). */
   photo?: Img;
+  /** Titolo sopra l'elenco con le foto: vuoto = "Gamas"; un uso ("Peinar") quando l'elenco è di prodotti singoli. */
+  listUse?: ProductUse;
 };
 
 /** La riga "Salón partner" si vede se è confermata, oppure nelle anteprime. */
@@ -680,6 +682,7 @@ export const brandSections: BrandSectionData[] = [
     logo: { src: '/images/marcas/loreal-professionnel.svg', width: 682, height: 265.06 },
     instagram: 'lorealpro',
     partner: { pending: PARTNER_PENDING },
+    listUse: 'peinar',
   },
 ];
 

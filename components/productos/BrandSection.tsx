@@ -64,7 +64,7 @@ function RangeList({ items, locale, tone }: { items: Range[]; locale: Locale; to
         {items.map((r) =>
           r.photo ? (
             <li key={r.slug} data-reveal="up">
-              {/* L'alt dice quale prodotto della gamma si vede: sotto c'è scritto solo il nome della gamma. */}
+              {/* L'alt dice quale prodotto si vede e che cos'è: sotto c'è scritto solo il nome (della gamma o del prodotto). */}
               <Image
                 src={resolveImage(r.photo.src)}
                 width={r.photo.width}
@@ -191,7 +191,10 @@ export function BrandSection({ section, tone }: { section: BrandSectionData; ton
         <>
           {ranges.length > 0 ? (
             <div className="mt-14 lg:mt-20">
-              <h3 className="wordmark text-[1.375rem] lg:text-[1.75rem]">{t('ranges')}</h3>
+              {/* "Gamas", oppure l'uso ("Peinar") quando l'elenco è di prodotti singoli (L'Oréal Professionnel). */}
+              <h3 className="wordmark text-[1.375rem] lg:text-[1.75rem]">
+                {section.listUse ? t(`uses.${section.listUse}`) : t('ranges')}
+              </h3>
               <RangeList items={ranges} locale={locale} tone={tone} />
             </div>
           ) : null}
