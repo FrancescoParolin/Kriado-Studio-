@@ -58,8 +58,6 @@ function stmntPhoto(slug: string, name: L10n): Img {
 /** Uno stesso nome in tutte le lingue (le etichette STMNT sono in inglese). */
 const same = (en: string, es: string): L10n => ({ es, en, de: en });
 
-const STMNT_PENDING: PendingNote = '[DA_CLIENTE: Carlos conferma se lo vende e in che formato]';
-
 type StmntRow = Omit<Product, 'brand' | 'image' | 'pending'>;
 
 const stmntRows: StmntRow[] = [
@@ -323,12 +321,11 @@ const stmntRows: StmntRow[] = [
   },
 ];
 
-// [DA_CLIENTE] Kérastase e L'Oréal: nessun elenco finché Carlos non dice cosa vende (e niente linee lette solo dalle foto).
+// Online dal 31 dicembre 2026 (Paro: "tutto online"). Per togliere un prodotto dal sito basta dargli `pending`.
 export const products: Product[] = stmntRows.map((row) => ({
   ...row,
   brand: 'STMNT',
   image: stmntPhoto(row.slug, row.name),
-  pending: STMNT_PENDING,
 }));
 
 /**
@@ -344,13 +341,11 @@ export type Range = {
   /**
    * Foto ufficiale di un prodotto della gamma, presa dal sito della marca su richiesta di Paro (27 dicembre 2026):
    * quadrata, fondo hueso (scripts/procesa-productos.mjs; origine in _entrada/<marca>-web/ORIGEN.md).
-   * L'alt dice quale prodotto si vede. Sono foto della marca: restano nelle anteprime finché Carlos non conferma.
+   * L'alt dice quale prodotto si vede.
    */
   photo?: Img;
   pending?: PendingNote;
 };
-
-const RANGE_PENDING: PendingNote = '[DA_CLIENTE: Carlos conferma se questa gamma è in vendita nel salone]';
 
 type RangeRow = Omit<Range, 'brand' | 'pending' | 'photo'>;
 
@@ -591,17 +586,13 @@ const lorealRows: LorealRow[] = [
   },
 ];
 
-/** I prodotti L'Oréal si vedono negli scaffali, ma le foto sono della marca: in anteprima finché Carlos non dà l'ok. */
-const LOREAL_PENDING: PendingNote =
-  "[DA_CLIENTE: Carlos conferma che questi prodotti L'Oréal sono in vendita e dà l'ok alle foto della marca]";
-
+/** Online dal 31 dicembre 2026 (Paro: "tutto online"). Per togliere una gamma o un prodotto dal sito basta dargli `pending`. */
 export const ranges: Range[] = [
-  ...kerastaseRows.map((row) => ({ ...row, brand: 'Kérastase' as const, photo: kerastasePhoto(row), pending: RANGE_PENDING })),
+  ...kerastaseRows.map((row) => ({ ...row, brand: 'Kérastase' as const, photo: kerastasePhoto(row) })),
   ...lorealRows.map(({ kind, ...row }) => ({
     ...row,
     brand: "L'Oréal Professionnel" as const,
     photo: lorealPhoto({ kind, ...row }),
-    pending: LOREAL_PENDING,
   })),
 ];
 
